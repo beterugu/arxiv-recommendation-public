@@ -1,8 +1,8 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-23T23:42:43.554532+00:00",
-  "source_last_updated": "2026-12-23T23:42:30.755541+00:00",
-  "count": 6025,
+  "generated_at": "2026-12-24T23:24:10.260038+00:00",
+  "source_last_updated": "2026-12-24T23:23:54.475120+00:00",
+  "count": 6050,
   "papers": [
     {
       "arxiv_id": "2512.10674v1",
@@ -290312,6 +290312,990 @@
       },
       "practicality_score": 0.7,
       "first_seen": "2026-12-23"
+    },
+    {
+      "arxiv_id": "2612.39723v1",
+      "title": "Marlin: Recurrent KV Memory for Looped Language Models",
+      "abstract": "Pretrained looped language models reuse shared Transformer blocks per token, but achieve 0.0% accuracy on unseen zero-leakage two-hop queries without chain-of-thought (CoT). This failure stems from two bottlenecks. Hidden states exiting a loop lie off the input embedding manifold, and in-place updates lack key-value (KV) memory slots separating intermediate state from the prompt. We introduce Marlin, a parameter-free recurrent KV memory mechanism for looped decoding. Phase 1 projects hidden states onto the input embedding manifold via differentiable soft decoding. Phase 2 writes them into virtual prefix KV slots after the start token so subsequent loops resolve the second hop without CoT. Ablations confirm both components are necessary for post-hoc adaptation. Raw hidden states in identical prefix slots yield zero accuracy, and retrofitting in-place DiscoLoop during brief fine-tuning reaches only 1.7 to 3.7%. Across four open-weight looped models, brief Marlin fine-tuning raises unseen accuracy to 95.5 to 99.6% with 96 to 100% causal swap flips, and single-slot Marlin reaches 85.2% on Ouro without bridge supervision. Overwriting one fixed register on Markovian chains maintains 100% zero-shot accuracy up to 100 hops after short-chain training. On unseen Wikipedia relations, Marlin raises conditioned composability to 83.0%, increases $e_1$-masked real-entity swap sensitivity, and lowers WikiText-2 perplexity. On short prompts on an H100 GPU, four-slot decoding runs 6.3 to 7.0x faster than fixed 24-token CoT. We also document limits on GSM8K, CRUXEval, low-data Greek, sparse SOCRATES coverage, and unmasked Wikipedia swaps. Once equipped with manifold-aligned recurrent KV memory, pretrained looped Transformers execute multi-hop reasoning without explicit CoT.",
+      "authors": [
+        "Konstantinos Sarantinos",
+        "Gregory Sarantinos"
+      ],
+      "published": "2026-12-23T18:46:32+00:00",
+      "updated": "2026-12-23T18:46:32+00:00",
+      "categories": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39723v1",
+      "headline": "Marlin: Recurrent KV Memory for Looped L",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CL",
+        "cs.LG"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 22.2,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.0,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39196v1",
+      "title": "ConWise-FT: Fine-Tuning and Blending the Image Projector for Few-Shot Biomedical VLM Adaptation",
+      "abstract": "Recent methods for few-shot adaptation of biomedical vision-language models (VLMs) add prompts, prototype learners or adapters to the model. These additions complicate training and, in some methods, inference as well, often unnecessarily. We propose ConWise-FT, a new few-shot adaptation method that fine-tunes only the image projection layer of BiomedCLIP and adds no new parameters. It keeps the image encoder and the full text pipeline frozen and updates the image projection layer with a cross-entropy loss and a supervised contrastive term. Selecting hyperparameters on just a few validation examples is unreliable, and some few-shot methods avoid validation altogether. Since training is lightweight (fine-tuning only one layer, the projector, on cached features), ConWise-FT instead trains projectors for all configurations of a fixed hyperparameter grid in one batched run. Then, it blends each trained projector back towards the pre-trained weights with a mixing weight chosen on validation, and averages the blends into a single projector. Once the features are cached, the whole procedure takes a median of under two minutes on one GPU. The VLM's inference path is kept intact, so inference costs the same as zero-shot BiomedCLIP. On the 11-dataset BiomedCoOp benchmark and among methods that keep BiomedCLIP's inference path, including BiomedCoOp, CLIP-SVD and ProLIP, ConWise-FT has the highest average accuracy at every shot count when compared on the same datasets (67.70% on average over 1 to 16 shots, against 64.17% for BiomedCoOp). It also has the highest average accuracy on unseen target datasets (domain generalization) among the compared methods, and a higher base-to-novel harmonic mean than BiomedCoOp at some cost in novel-class accuracy. Code is publicly available at https://github.com/alperbahcekapili/conwise-ft-midl2027",
+      "authors": [
+        "Alper Bahcekapili",
+        "Emre Akbas"
+      ],
+      "published": "2026-12-23T14:26:09+00:00",
+      "updated": "2026-12-23T14:26:09+00:00",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39196v1",
+      "headline": "ConWise-FT: Fine-Tuning and Blending the",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 21.0,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 4.199999999999999,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.38929v1",
+      "title": "RoboWeave: A Probabilistic Neural Skill Graph for Continual Decoupled Manipulation",
+      "abstract": "End-to-end visuomotor policies provide strong reactive control, yet fine-tuning one policy sequentially across tasks causes catastrophic forgetting. Conversely, cloud language-model agents can compose modular tools, but their decoding latency and token cost make closed-loop physical interaction slow and brittle. We present RoboWeave, a skill-graph composition framework that connects an offline coding agent with a frozen library of visuomotor policies, motion planners, and geometric primitives. Rather than retraining motor weights or querying language models online, RoboWeave runs a single-pass boundary transition policy over onboard RGB-D, proprioception, and brief history to select the next valid skill and bounded parameters, protecting active contact while enabling recovery. To adapt across sequential phases without forgetting, we introduce SafeKernel, a continual memory using compact radial kernels over fixed state embeddings. It routes familiar states to frozen per-phase LoRA experts, falls back to an unbiased base policy on unseen scenes, and clamps local update radii before reaching conflicting archived decisions. Under the same conflict rule, inseparable states escalate to offline graph edits that leave archived skill menus unchanged. Across sequential RoboCasa365 splits, ablations, and zero-shot real-world bimanual rollouts, RoboWeave reaches 66.7% success at zero API tokens, keeps 100% archived retention with stable held-out performance, and runs $2.6\\times$ to $10.0\\times$ faster than cloud agents.",
+      "authors": [
+        "Zihao Li",
+        "Xihe Shao",
+        "Zihan Liu",
+        "Muqing Jiang",
+        "Ranpeng Qiu",
+        "Yincong Chen",
+        "Yusen Xie",
+        "Guoqiang Ren",
+        "Weiming Zhi"
+      ],
+      "published": "2026-12-23T11:55:30+00:00",
+      "updated": "2026-12-23T11:55:30+00:00",
+      "categories": [
+        "cs.RO"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.38929v1",
+      "headline": "RoboWeave: A Probabilistic Neural Skill ",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.RO"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 20.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "高",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 5.6,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39410v1",
+      "title": "E-LongRAG: Adaptive Post-Retrieval Filtering for Efficient Long-Context Retrieval-Augmented Generation",
+      "abstract": "Retrieval-Augmented Generation (RAG) faces a trade-off between preserving multi-document context and controlling inference cost. Short-passage retrieval (100-300 tokens) fragments multi-hop evidence, while LongRAG (~4,000-token chunks) improves recall at the cost of long prompts, high pre-fill latency, and distractor noise. We present E-LongRAG, a post-retrieval filtering pipeline that separates coarse retrieval from prompt construction. It combines multi-passage pooled dense indexing with Okapi BM25 via Reciprocal Rank Fusion (RRF), splits retrieved chunks into paragraphs scored by a 22M-parameter MiniLM cross-encoder, and filters them using a query-adaptive threshold $τ(q) = \\max(τ_{\\min}, μ_s - ασ_s)$ with cosine deduplication. On 200 HotpotQA validation queries with Qwen2.5-1.5B-Instruct, E-LongRAG cuts prompt length by 70%, lowers end-to-end GPU latency by 1.8x, preserves Exact Match (46.0%), and raises Answer Token F1 from 25.0% to 34.0%. In 8,000-token haystack tests across five depths, it keeps accuracy constant across all positions while running 2.95x faster. An optional 50% cascade pre-pruning step further cuts prompt length by 81% and reduces cross-encoder latency by 30%.",
+      "authors": [
+        "Pranav Vinodh"
+      ],
+      "published": "2026-12-23T16:04:14+00:00",
+      "updated": "2026-12-23T16:04:14+00:00",
+      "categories": [
+        "cs.CL"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39410v1",
+      "headline": "E-LongRAG: Adaptive Post-Retrieval Filte",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CL"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 19.3,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 1.4,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39129v1",
+      "title": "Visual Coding: From Human Intent to Executable Visual Artifacts",
+      "abstract": "Visual coding translates human intent into visual artifacts by generating, editing, and verifying executable programs, declarative specifications, and native object models. Spanning web interfaces, scientific visualizations, structured graphics, CAD and procedural 3D scenes, animations and games, and documents and design, it recasts visual creation from opaque pixel synthesis into an inspectable, programmable, and revisable process. This paper presents a comprehensive technical account of visual coding through the joint design of a learned policy, an executable representation, and a runtime that observes and revises its consequences. Across six connected perspectives---foundations, technical evolution, runtime harnesses, learning and optimization, artifact domains, and open frontiers---we formalize visual programs and distinguish construction, controlled editing, and interactive or temporal behavior; trace the accumulating roles of specialized program inference, multimodal translation, and execution-guided authoring; and compare mechanisms for workflows, state management, tool interfaces, orchestration, validation gates, recovery, and verification. We further examine architectural and representation choices, executable data synthesis, multimodal alignment, correction supervision, preference and reinforcement learning, reusable abstractions, and experience reuse and adaptation, before grounding them in domain interfaces and benchmarks across six artifact families. Synthesizing 105 curated works, we identify nine research directions across generalization, reliability, efficiency, and human control toward visual coding systems that faithfully realize human intent and support continued authorship.",
+      "authors": [
+        "Yuzhu Wang",
+        "Tianfei Ren",
+        "Junyan Ye",
+        "Junpeng Tan",
+        "Zhen Fang",
+        "Siqi Dai",
+        "Dongzhi Jiang",
+        "Siming Chen",
+        "Yiming Zhao",
+        "Minhao Jing",
+        "Donghao Zhou",
+        "Wei Liu",
+        "Wenhao Yan",
+        "Ziyu Guo",
+        "Yihang Zou",
+        "Yixuan Ye",
+        "Weidong Tang",
+        "Jiaxin Lin",
+        "Feng Zhao",
+        "Yuzhi Xu",
+        "Haodong Li",
+        "Pheng-Ann Heng"
+      ],
+      "published": "2026-12-23T13:53:11+00:00",
+      "updated": "2026-12-23T13:53:11+00:00",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39129v1",
+      "headline": "Visual Coding: From Human Intent to Exec",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 19.0,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 4.199999999999999,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39400v1",
+      "title": "Temporal Prediction and Perception-Guided Compression of Roadside LiDAR Features for Cooperative 3D Detection and Tracking",
+      "abstract": "Roadside LiDAR provides geometric information on vehicles that are occluded or outside the field of view of an onboard camera. During transmission, a moving vehicle may travel several meters from its observed position. In this article, we propose a temporal prediction and perception-guided compression method for cooperative 3D detection and tracking under a limited message budget. Given a scheduled query time, the roadside unit estimates a velocity field from two successive scans. A learned gate combines the latest features with those transported to the query time by midpoint integration. To preserve the geometric cues used in camera-LiDAR fusion, we train a multiscale codec with classification and bounding box regression losses from the vehicle perception network. We evaluate the method on real and simulated validation sequences sampled at 10 and 5Hz, respectively, with delays of 200 and 400ms and budgets of 25,000 and 50,000 bytes. We train separate perception-guided codecs for observed and predicted features. At 400ms and 50,000 bytes, replacing the latest observation with the prediction increases the mean average precision for cars from 30.26% to 45.28% on the real sequences and from 47.45% to 53.41% on the simulated sequences. Average multi-object tracking accuracy increases from 32.78% to 52.20% and from 45.39% to 52.54%, respectively. The corresponding average multi-object tracking precision values decrease from 1.405 to 1.141m and from 1.036 to 0.989m. For the predicted features, perception supervision improves all three metrics over reconstruction alone in all eight settings.",
+      "authors": [
+        "Zhenwei Yang",
+        "Ruiguo Liu",
+        "Yibo Ai",
+        "Weidong Zhang"
+      ],
+      "published": "2026-12-23T15:57:02+00:00",
+      "updated": "2026-12-23T15:57:02+00:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39400v1",
+      "headline": "Temporal Prediction and Perception-Guide",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 18.0,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "高",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 2.0999999999999996,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39740v1",
+      "title": "ALBUM: Asset Localization By Unified Matching",
+      "abstract": "We introduce ALBUM, a feed-forward model for instance-level geometric reconstruction from multi-view RGB images, point prompts, and an asset library. Each reconstructed object is represented by a library asset placed in a shared scene coordinate frame using predicted 7-DoF pose (translation, rotation, and scale). The network unifies asset retrieval and layout estimation in one model for instance-level spatial understanding. The model aggregates multi-view visual and geometric features into a shared instance representation for asset retrieval and layout estimation. It matches this representation with candidate references to select an asset, then uses the selected asset's canonical references to estimate its layout. Inference requires no per-scene optimization, and scene and asset features can be reused across queries. This reference-based design allows users to replace the asset library at inference time without fine-tuning the model. To train the model, we augment existing datasets with 6,961 curated textured assets and 100K constructed scene layouts. On ALBUM-Bench, our method improves exact-asset recognition over retrieval baselines and layout accuracy over generative and pose-estimation baselines. On Scan2CAD, given ground-truth point prompts and scene-specific CAD candidates, our model achieves 42.7\\% class-averaged and 48.4\\% instance-averaged alignment accuracy. Qualitative results on Replica, 3D-FRONT, and ScanNet++ further demonstrate generalization to unseen scenes and assets with user-provided libraries. Project page: https://gaohchen.github.io/ALBUM",
+      "authors": [
+        "Huachen Gao",
+        "Xin Zhang",
+        "Youjia Zhang",
+        "Sibo Wu",
+        "Wending Zhou",
+        "Binbin Liu",
+        "Anpei Chen"
+      ],
+      "published": "2026-12-23T18:52:55+00:00",
+      "updated": "2026-12-23T18:52:55+00:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39740v1",
+      "headline": "ALBUM: Asset Localization By Unified Mat",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 17.2,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 5.6,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39734v1",
+      "title": "Code2Object : Benchmarking and Harnessing Agentic 3D Code Generation",
+      "abstract": "Frontier MLLMs excel at structured mechanical CAD modeling, yet how well they transcribe arbitrary, in-the-wild 3D objects into artist-grade procedural code remains unclear. To bridge this gap, we introduce Code2Object across three core contributions. First, we construct Code2Object-Bench for wild-to-procedural 3D coding over 368 artist-authored assets across 11 categories, 40 subcategories, and diverse modeling styles, totaling 1,104 tasks with paired 3D ground truth under Multi-view-to-3D (MV-to-3D), Single-view-to-3D (SV-to-3D), and Clay-to-3D. Second, whereas existing metrics offer limited signals restricted to VLM judges or surface distances, we propose a multi-level evaluation suite (17 quality and 3 efficiency metrics) that cuts 3D coding into three capability levels (geometric fidelity, mesh quality, and execution-grounded code quality), providing fine-grained supervision and evaluation signals to guide frontier MLLMs and 3D coding research, and revealing that high fidelity ensures neither clean topology nor reliable semantic edits. Third, we develop Code2Object-Harness, an agentic workflow pairing MLLM modeling with critic-free geometric optimization, polygon-guided code repair, and an optional skill memory that distills modeling experience into reusable rules. On MV-to-3D with GPT-6.1 Sol and Claude Opus 5.5, it improves geometric fidelity by 1.32-2.87 points and mesh quality by 1.56-4.15 points over their native agents, using 41.86-64.00% fewer tokens.",
+      "authors": [
+        "Qinfeng Xiao",
+        "Chenhan Jiang",
+        "Wenyi Li",
+        "Xinyuan Zhang",
+        "Bo Yang",
+        "Kit-lun Yick",
+        "Yirui Guan",
+        "Lifu Wang",
+        "Xiaoxue Chen",
+        "Song Tang",
+        "Jiaxin Lin",
+        "Rui Chen"
+      ],
+      "published": "2026-12-23T18:50:51+00:00",
+      "updated": "2026-12-23T18:50:51+00:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39734v1",
+      "headline": "Code2Object : Benchmarking and Harnessin",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 17.2,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 3.5,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39507v1",
+      "title": "The Goodhart mirage: how frontier benchmarks distort rankings and inflate optimization gains",
+      "abstract": "Frontier agent leaderboards and optimization pipelines assume that official benchmark verifiers accurately measure task success. We test this assumption across 20 frontier agent benchmarks and 17 frontier models over ~50,000 rollouts, introducing a reference Oracle (agentic verification with human-in-the-loop expert review, ~94% accuracy) to audit official grades. Official grading rejects 31% of valid solutions (69% Recall) while 20% of accepted solutions are invalid (80% Precision), and only 5 of 20 benchmarks meet our thresholds for Precision (80%), Recall (80%), and pairwise rank fidelity (0.50). Our central finding is that ranking and optimization fail under different verifier errors. In static evaluation, leaderboard order depends not on average error rates, but on how each model's Recall-to-Precision ratio varies across models: high-Precision benchmarks can still reverse rankings, while noisy ones can preserve order. Across the 20 benchmarks, these model-correlated errors produce 39 statistically significant pairwise reversals (25 on Harvey LAB alone, inverting its leaderboard), mask 37 of 43 significant model differences on SWE-bench Pro to create false saturation, and remove the two highest-accuracy models from the reported cost-performance Pareto frontier. In optimization, by contrast, false positives distort test-time scaling: under Best-of-n selection on DeepSWE 1.1, scaling from 1 to 32 attempts raises DeepSeek V4.1 Flash's official pass rate from 68% to 97% while true Oracle accuracy rises only from 12% to 15%, creating a Goodhart mirage. Finally, targeted manual test patching on Terminal-Bench 4.1 and DeepSWE 1.1 reduces net errors on fresh rollouts, but still leaves half to two-thirds of official grading errors unresolved and introduces new regressions, showing static test repair alone cannot close the verification gap.",
+      "authors": [
+        " Fidian Team",
+        "Ahmad Beirami",
+        "Mert Cemri",
+        "Hubert Chen",
+        "I-Ju Lin",
+        "Ali Parandeh",
+        "Reza Pourabolghasem",
+        "Mike Watts"
+      ],
+      "published": "2026-12-23T17:00:09+00:00",
+      "updated": "2026-12-23T17:00:09+00:00",
+      "categories": [
+        "cs.AI",
+        "cs.LG",
+        "stat.ME"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39507v1",
+      "headline": "The Goodhart mirage: how frontier benchm",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI",
+        "cs.LG",
+        "stat.ME"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 17.0,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 1.4,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.38955v1",
+      "title": "DocLayout-MM-RAG Bench: A Provenance-Linked Benchmark for Document-Structure Representation, Supporting-Evidence Retrieval, and Answer Generation",
+      "abstract": "Purpose: We present DocLayout-MM-RAG Bench, a provenance-linked benchmark for evaluating retrieval-augmented generation (RAG) over visually structured documents across document-structure representation, supporting-evidence retrieval, and answer generation. Methods: The benchmark contains 80 reports and 1,559 evidence-linked question-answer instances. Six layout systems are evaluated against a human-refined reference representation, retrieval is assessed across lexical, dense, structure-aware, multimodal, and page-image approaches, and selected retrieval outputs are evaluated under controlled generation conditions alongside no-evidence and reference-support settings. Results: Page-macro BBox-F1@0.50 reaches 86.0% on Annual Reports and 89.3% on Professional Services Reports, whereas element-type classification and structural-depth recovery show greater variation across conditions. Supporting-evidence retrieval varies with retrieval-unit construction and contextual extent. LLM-as-a-judge accuracy increases from 22.19% without document evidence to 74.86-87.24% with retrieved evidence and 92.82% under the reference-support oracle. Conclusion: Persistent element-level provenance provides a common element-level evidential reference for diagnosing representation, retrieval, and generation failures in document RAG while allowing systems to use different internal representations and retrieval units.",
+      "authors": [
+        "Andrew Brown",
+        "Christopher Baker",
+        "Karen Rafferty",
+        "Barry Devereux"
+      ],
+      "published": "2026-12-23T12:11:58+00:00",
+      "updated": "2026-12-23T12:11:58+00:00",
+      "categories": [
+        "cs.IR",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.38955v1",
+      "headline": "DocLayout-MM-RAG Bench: A Provenance-Lin",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.IR",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 16.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.7,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39240v1",
+      "title": "Align to Cooperate: AI-RAN Coordination for Multi-Robot Spatial Alignment",
+      "abstract": "Spatial alignment (SA) establishes robots' relative positions and orientations across independently maintained local coordinate frames, providing a consistent spatial understanding for multi-robot cooperation. This article examines SA from a communications perspective, emphasizing the joint coordination of communication and computation. We first introduce key SA operations through a three-robot field experiment using LiDAR-based simultaneous localization and mapping over 5G sidelink communications. This experiment illustrates direct and indirect SA and how established spatial relationships enable robots to selectively request observations of previously unobserved regions. Building on these findings, we propose an AI-RAN coordination framework for scalable SA. The framework jointly exploits Transformer-predicted SA likelihoods and the current SA graph to avoid unnecessary feature point cloud uploads and geometric verification. Integrated wireless-robotic simulations using Isaac Sim and Sionna RT demonstrate that, with 21 robots, the proposed framework reduces mean end-to-end SA latency by 81% and 68% compared with full feature point cloud uploading and likelihood-aware coordination, respectively, while maintaining comparable alignment accuracy. Finally, we discuss practical AI-RAN implementation and promising research directions toward massive-scale SA.",
+      "authors": [
+        "Seung-Woo Ko",
+        "Chang-Jun Yun",
+        "Jae-Min Hwang",
+        "Yunmo Yang",
+        "Jihong Park",
+        "Younggun Cho",
+        "Inwook Shim"
+      ],
+      "published": "2026-12-23T14:50:32+00:00",
+      "updated": "2026-12-23T14:50:32+00:00",
+      "categories": [
+        "eess.SP",
+        "cs.IT",
+        "cs.NI",
+        "cs.RO"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39240v1",
+      "headline": "Align to Cooperate: AI-RAN Coordination ",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "eess.SP",
+        "cs.IT",
+        "cs.NI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 16.3,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "高",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 7.699999999999999,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39541v1",
+      "title": "NextDuplex: A Three-Tier Benchmark for Real-World Chinese Contact-Center Voice Agents",
+      "abstract": "Telephone customer-service agents operate over narrowband channels with background bystander speech, mid-utterance pauses, overlapping turns, and strict real-time latency budgets. Isolated module tests miss real-time cross-module interactions, while adaptive multi-turn simulations diverge once two agents respond differently, preventing matched turn-level comparisons. We present NextDuplex, a three-tier benchmark for Chinese contact-center voice agents. Tier P1 benchmarks nine standalone tasks spanning target-speaker voice activity detection (VAD), automatic speech recognition (ASR), causal stereo turn control, audio and reference-text knowledge-base (KB) retrieval, text-based tool calling, and post-call form extraction and disposition classification. Tier P2 uses 300 fixed-prefix, two-track audio probes across Pause & Turn-End, Overlap & Barge-In, and Tool & KB Grounding suites under a unified 1.5 s real-time telephony budget to compare live decisions under identical context. Tier P3 evaluates 120 multi-turn episodes (five domains x six archetypes x four controlled stress variants) in a three-view sandbox pairing an empirical caller simulator, a virtual user phone, and four-gate verification (State, Safety, Stream, and Speech gates) across cascaded (P1-P3), end-to-end speech (P2-P3), and specialized full-duplex voice agents. Across 30+ P1 models and 3,240 live P2/P3 trials, we release de-identified P1 splits and standardized, oracle-verified P2/P3 suites that expose the telephony latency-reliability-duplex trade-off.",
+      "authors": [
+        " NextDuplex Team",
+        "Zheqian Chen",
+        "Jiaqiang Hong",
+        "Zhicheng Huang",
+        "Xinghua Jiang",
+        "Yuanyang Jin",
+        "Dongsen Liu",
+        "Qing Sun",
+        "Sitao Tan",
+        "Chenye Wang",
+        "Zetian Wang",
+        "Xi Wu",
+        "Luyao Yin",
+        "Yue Yuan",
+        "Zheyu Zhang",
+        "Wangda Zhu"
+      ],
+      "published": "2026-12-23T17:16:22+00:00",
+      "updated": "2026-12-23T17:16:22+00:00",
+      "categories": [
+        "cs.SD",
+        "cs.AI"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39541v1",
+      "headline": "NextDuplex: A Three-Tier Benchmark for R",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.SD",
+        "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 15.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 2.0999999999999996,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39258v1",
+      "title": "Evaluating Domain-Specific Language Models for Medical Report-Trial Linkage on a Large Expert-Curated Dataset: A Case Study on Schizophrenia Trials",
+      "abstract": "In evidence-based medicine, published reports on clinical trials are often never linked to their corresponding trial, a gap that undermines the systematic reviews and meta-analyses built on this evidence. Because no suitable benchmark existed to study this problem, we constructed one from a Cochrane-originating schizophrenia study-based register, spanning 23,696 reports and 16,125 trials, and use it to evaluate state-of-the-art general-purpose and biomedical embedding models under a realistic, noisy, partially multilingual retrieval setting. Additionally, we show that contrastive fine-tuning alone already substantially improves report-trial linkage performance, raising R@1 from 78.8 for the largest domain-specific model evaluated (7B parameters) to 84.8 with a model 60 times smaller. This fine-tuned model also outperforms OpenAI's much larger general-purpose text-embedding-3-large model. Training on human-annotated medical concepts further improves the model's ability to extract those concepts, with limited benefit for the linkage task itself.",
+      "authors": [
+        "Joshua Oehms",
+        "Alessandro Rodolico",
+        "Juraj Vladika",
+        "Alexandre Mercier",
+        "Irene Bighelli",
+        "Johannes Schneider-Thoma",
+        "Farhad Shokraneh",
+        "Stefan Leucht",
+        "Florian Matthes"
+      ],
+      "published": "2026-12-23T14:55:23+00:00",
+      "updated": "2026-12-23T14:55:23+00:00",
+      "categories": [
+        "cs.CL",
+        "cs.IR"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39258v1",
+      "headline": "Evaluating Domain-Specific Language Mode",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CL",
+        "cs.IR"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 15.0,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.7,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39690v1",
+      "title": "Session Master Kit: Running a Long-Lived Autonomous Loop",
+      "abstract": "Coding agents based on large language models (LLMs) can work for hours, but a session ends or is summarized when its context window is full, and every later request processes the text in the window again. This paper presents Session Master Kit, an open-source coordination kit that keeps an autonomous loop of such agents running across many sessions. One long-lived master session plans and reviews, worker agents from several providers implement the changes, and one human decides. First, decisions persist: tasks, questions, and answers live in an append-only ledger, and a hook can hold compaction back while the master's handover note is out of date. Second, token use is managed through context limits, a short start load, a search index, and model tiers. One developer used the kit in four projects; 1,409 of the 1,498 tasks in the ledger were done at the time of the snapshot. Between two recorded periods, the average context per request of the main sessions fell from about 380k to 185k tokens. With the routine functions automated, a single master session coordinated several projects side by side. In recorded lookups, the index returned 19% less text than the first step of the agents' own text search for documentation and 61% less for code. A separate reviewer agent reported 331 candidate faults and missing tests in the first rounds of 21 review jobs, before release; in a blind trial, single reviews found more than one joint review.",
+      "authors": [
+        "Leszek Sliwko"
+      ],
+      "published": "2026-12-23T18:30:34+00:00",
+      "updated": "2026-12-23T18:30:34+00:00",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39690v1",
+      "headline": "Session Master Kit: Running a Long-Lived",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 14.7,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 2.0999999999999996,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.38964v1",
+      "title": "The Impact of Performance Variability on Neural Network Evaluation and its Implications for Model Design",
+      "abstract": "Randomness in neural network training, arising from initialization, data shuffling and stochastic optimization, leads to considerable variability in performance across runs. This study quantifies what that variability costs when design decisions rest on single runs. Drawing on measurement theory, it treats model evaluation as a process subject to uncertainty, where characterizing the distribution of outcomes is as important as reporting point estimates. More than 12,000 training runs are analyzed, in image classification (MNIST) and object detection with YOLOv8 (KAIST and LLVIP multispectral datasets), with Monte Carlo and Bootstrap simulations, analyses of variance and reliability analyses. Results show that: (1) sequential ablation studies based on single runs missed the best configuration in 33% to 56% of the simulated cases, depending on the starting point; (2) the consistency of each seed across conditions is near zero, so sharing seeds between conditions hardly makes their comparison more precise; (3) overlapping performance distributions can lead to model misranking with probabilities of up to 31% in the examples shown; and (4) when the same seeds are re-trained on different GPU architectures and software stacks, distribution-level statistics such as the 90th percentile are reproduced within 0.07 accuracy points, whereas single runs are not. These findings support experimental protocols that reduce threats to conclusion validity: repeated runs, controlled variables, statistical characterization and transparent reporting of variance. The 90th percentile of repeated runs, which does not grow with their number, is proposed as the reference for comparisons, together with practical guidelines and a reporting checklist.",
+      "authors": [
+        "Enrique Heredia-Aguado",
+        "Alejandro Rujano",
+        "Mónica Ballesta",
+        "David Valiente",
+        "Arturo Gil"
+      ],
+      "published": "2026-12-23T12:14:11+00:00",
+      "updated": "2026-12-23T12:14:11+00:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.38964v1",
+      "headline": "The Impact of Performance Variability on",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.LG"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 14.0,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 4.199999999999999,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39682v1",
+      "title": "The Hidden Cost of Telling a Retrieval-Augmented Model Its Own Answer",
+      "abstract": "Retrieval-augmented models can be steered to a wrong answer by poisoned passages. Recent defences resist this by drawing on what the model knows without retrieval, most simply by stating its closed-book answer in the prompt. That answer helps only on questions the model knows. Elsewhere it is the model's own error, and it can pull the model away from correct passages. None of the defence evaluations we found splits clean-passage accuracy by what the model knows, and an average over all questions dilutes this loss. We class each question as known or unknown from three closed-book samples, and we test a minimal form of this defence on ten open-weight models from 1B to 70B parameters. With every passage poisoned, the defence rescues known questions and raises their accuracy by up to 0.43 on nine models. With every passage correct, it harms unknown questions and lowers their accuracy by up to 0.16 on seven models. This loss remains significant on four of them after a Bonferroni correction. Averaged over all questions, it appears as only 0.02 to 0.11 on the seven models. On the two models where both were varied, the stated answer carries both effects more than the label naming its source does. The corruption rate at which the defence breaks even can be measured on the model itself. On two models, the rate measured on one question set predicts whether the defence pays on another in 161 of 177 cases, against 149 for a fixed threshold. Taken from the other model, the rate does no better than that threshold. Whether the defence pays therefore depends on the deployed model, its share of unknown questions and how heavily its corpus is poisoned. Evaluations should report accuracy on known and unknown questions separately.",
+      "authors": [
+        "Talal Ashraf Butt",
+        "Muhammad Iqbal"
+      ],
+      "published": "2026-12-23T18:28:40+00:00",
+      "updated": "2026-12-23T18:28:40+00:00",
+      "categories": [
+        "cs.CL",
+        "cs.CR",
+        "cs.IR"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39682v1",
+      "headline": "The Hidden Cost of Telling a Retrieval-A",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CL",
+        "cs.CR",
+        "cs.IR"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.7,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 2.8,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39024v1",
+      "title": "Continuous Authentication via Keystroke Biometrics with TempCharBERT",
+      "abstract": "TempCharBERT combines a pre-trained language model with keystroke timing to verify users from natural free text, making it a strong candidate for continuous authentication. Deploying it requires both an evaluation protocol representative of a user population and a path from model scores to access decisions. We evaluate TempCharBERT across a 30-user cohort under a training regime with no duplicated or synthetic samples. A longer training budget reduces the average Equal Error Rate from 17% to 15%, and validation-based checkpointing and multi-objective hyperparameter optimisation then reduce it to 12%, with AUC improving for both tuning and held-out users. DET-curve and matched-FAR analyses confirm that these gains reflect improved score separation rather than threshold shifts. We then embed each per-user verifier in a continuous-authentication architecture in which successive typing windows produce genuine-user scores and a policy translates them into coordinated revocation across Keycloak and SAML applications. In a 100-trial benchmark, every impostor decision removed the user's Keycloak and Rocket.Chat sessions, with sub-second latency from scoring to logout. The result is a reproducible path from keystroke scoring to enforced access decisions.",
+      "authors": [
+        "Miguel Carvalho Susano",
+        "Charles Carrington",
+        "José Ribeiro",
+        "Leonel Santos"
+      ],
+      "published": "2026-12-23T12:46:25+00:00",
+      "updated": "2026-12-23T12:46:25+00:00",
+      "categories": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39024v1",
+      "headline": "Continuous Authentication via Keystroke ",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CR",
+        "cs.LG"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.7,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 2.8,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39510v1",
+      "title": "S1bylSense: Recursive Verifier Improvement with System 1 as Compute Investor",
+      "abstract": "Verifiers are essential for scaling autonomous agents through reinforcement learning, test-time scaling, data synthesis, and evaluation, yet manually authoring them across open-ended environments does not scale. Generating verifiers without ground truth poses two coupled challenges: grounding proposed verifiers for soundness and expanding coverage to catch hidden failure modes. We formulate verifier grounding as a compute-investment problem and show theoretically that probability calibration and resolution, rather than standalone decision accuracy, govern expected investment return. This motivates deploying a single-pass System 1 (S1) decision model not as a substitute for a System 2 (S2) reasoning model, but as a calibrated compute investor governing S2 grounding. We instantiate this paradigm in S1bylSense, where S1 invests S2 sandbox exploration and verifier revision in uncertain proposals while withholding compute on already sound verifiers. Coupled with iterative adversarial probing to expose new failure modes, S1bylSense performs recursive verifier improvement to build reusable grounded verifier suites without oracle trajectories. Across all six enterprise domains of AutomationBench, S1bylSense outperforms ground-truth-free baselines in discriminativeness and guidance quality and delivers top-tier judgment accuracy on a favorable quality-cost Pareto frontier, with ablations demonstrating the distinct contributions of S1 compute investment and adversarial probing.",
+      "authors": [
+        "Yifei Xu",
+        "Rakshanda Agarwal",
+        "Leonardo de Oliveira Nunes",
+        "Emre Kıcıman",
+        "Ranveer Chandra",
+        "Tusher Chakraborty"
+      ],
+      "published": "2026-12-23T17:00:55+00:00",
+      "updated": "2026-12-23T17:00:55+00:00",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39510v1",
+      "headline": "S1bylSense: Recursive Verifier Improveme",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI",
+        "cs.CL",
+        "cs.LG"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 2.8,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39364v1",
+      "title": "With Secret Steps, Thou Walkest: Privacy-Aware Continual Gait Recognition with Task-Specific Modulation and Wavelet Replay",
+      "abstract": "Continual learning allows biometric identification systems to enroll new subjects without full retraining, but sequential fine-tuning causes catastrophic forgetting. Moreover, the shared parameters that retain old knowledge also expose information about the training samples to membership inference attacks (MIA). Code Division Modulation Layers (CDML) conceal task embeddings behind secret pseudo-random sequences reducing MIA success, but the limits introduced by a shared backbone decrease accuracy unless replay is used. This paper proposes a task-specific adapt-and-modulate strategy for continual gait identification: after the first task the backbone is frozen, each task trains only a Low-Rank Adaptation (LoRA) adapter pair, and a CDML layer modulates the embedding with a per-task secret; Wavelet Generative Replay (WGR) can further replace stored samples with synthetic ones. We evaluate the proposed configurations against replay, regularization, and MIA-defense baselines on three IMU gait datasets (whuGAIT, UCI-HAR, WISDM) with a convolutional and a selective state-space backbone (FB-Mamba), under six inference attacks. With the correct task configuration, adding adapters to CDML improves final mean identification accuracy by 20.5 to 51.5 percentage points across the six dataset--backbone combinations. Moreover, under four different adversarial scenarios with increasing levels of access, membership inference performance remains close to chance when the attacker lacks the task-specific components or possesses those of another task. In contrast, conventional CL adapters and replay-based strategies mitigate forgetting but, without CDML, exhibit greater information leakage.",
+      "authors": [
+        "Mattia Tamiazzo",
+        "Tommaso Danieli",
+        "Simone Milani"
+      ],
+      "published": "2026-12-23T15:38:14+00:00",
+      "updated": "2026-12-23T15:38:14+00:00",
+      "categories": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39364v1",
+      "headline": "With Secret Steps, Thou Walkest: Privacy",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.0,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39268v1",
+      "title": "Evolvable Out-Of-Distribution Detection",
+      "abstract": "Out-of-distribution (OOD) detection is crucial for the reliable deployment of machine learning models. Traditional methods typically rely on fixed knowledge acquired during training, which limits their ability to generalize across diverse and unpredictable OOD scenarios encountered in real-world deployment. To address this limitation, we propose a novel framework that enables OOD detectors to continuously evolve and learn from test environments after deployment. Our approach represents OOD knowledge through textual descriptions and leverages large language models (LLMs) to dynamically optimize these descriptions during testing. We introduce a semantic-induced optimization algorithm that combines cosine similarity scores with OOD descriptions to prompt LLMs to generate refined descriptions through in-context learning. This effectively optimizes the OOD description set while maintaining interpretability and mitigating the risk of catastrophic forgetting. Extensive experiments demonstrate that our framework achieves competitive performance across multiple large-scale benchmarks.",
+      "authors": [
+        "Haiyun Yao",
+        "Tingting Yu",
+        "Rui Chen",
+        "Hang Zhang",
+        "Tao Luo",
+        "Changqing Zhang",
+        "Zongbo Han"
+      ],
+      "published": "2026-12-23T14:59:28+00:00",
+      "updated": "2026-12-23T14:59:28+00:00",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39268v1",
+      "headline": "Evolvable Out-Of-Distribution Detection",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 4.199999999999999,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39217v1",
+      "title": "BioBot: An AI-Powered, Retrieval-Augmented Question-Answering System for Evidence-Grounded Biomedical Learning",
+      "abstract": "The rapid growth and complexity of the biomedical literature create an educational challenge, as manually navigating extensive resources can be difficult and time-consuming. This highlights the need for tools that support efficient engagement with biomedical knowledge. This study presents BioBot, an AI-driven interactive companion for self-directed, evidence-based biomedical learning. BioBot combines GPT-4o mini with retrieval-augmented generation (RAG), BAAI/bge-small-en-v1.5 embeddings, FAISS indexing, maximal marginal relevance, and the structured BioASQ 13b dataset. It supports factoid, list, summary, and yes/no questions, aligning with factual recall, knowledge organisation, explanation, and critical evaluation. BioBot generates answers through LLM-only and RAG-supported configurations. Learners can examine retrieved biomedical sources in real time and independently verify the evidence supporting each response. We evaluated both configurations under identical conditions using 340 questions and expert-validated reference answers from the BioASQ 13b golden-enriched test set. Based on question-type-specific metrics, RAG achieved an overall win rate of 77.9%, including 71.6% for factoid, 74.7% for list, 72.5% for summary, and 93.9% for yes/no questions. Retrieval and grounding evaluation yielded a Hit@K of 0.9794, mean reciprocal rank of 0.9507, and groundedness of 0.8316. BioBot combines benchmark-evaluated answer generation with learner-facing access to relevant supporting evidence, providing a transparent environment for effective evidence-aware biomedical learning.",
+      "authors": [
+        "Withanage Bhagya Madushani Perera",
+        "Smitha Devidas Kumar"
+      ],
+      "published": "2026-12-23T14:40:28+00:00",
+      "updated": "2026-12-23T14:40:28+00:00",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39217v1",
+      "headline": "BioBot: An AI-Powered, Retrieval-Augment",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 4.199999999999999,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39023v1",
+      "title": "Radiology-Pathology Fusion for Multi-Task Glioma Characterization",
+      "abstract": "Magnetic resonance imaging (MRI) and histopathology capture different features of gliomas. We investigated whether combining them improves prediction of molecular status and survival. We developed RPG to predict isocitrate dehydrogenase (IDH) mutation status, 1p/19q codeletion in patients with an IDH mutation, and overall survival (OS). A cross-scale adapter combines patch morphology with surrounding tissue structure. Each endpoint has a learned query that pools features from whole-slide images and four MRI sequences. We evaluated RPG in 1,848 patients using five-fold cross-validation with two random seeds in one development cohort and testing in three held-out cohorts. RPG had the highest mean score among four fusion methods for each endpoint in all four cohorts. In the External-1 cohort, the mean area under the precision-recall curve (PR-AUC) was 0.8587 for IDH and 0.7858 for 1p/19q. Harrell's C-index for OS averaged 0.6731. With paired inputs, joint training yielded higher mean scores than single-task training for all three endpoints in every cohort. Under joint training, the bimodal model achieved higher mean IDH PR-AUC than either unimodal model in all four cohorts.",
+      "authors": [
+        "Bokai Zhao",
+        "Yiyang Zhang",
+        "Zihao Yin",
+        "Ming Song",
+        "Zhenyu Zhang",
+        "Tianzi Jiang"
+      ],
+      "published": "2026-12-23T12:46:18+00:00",
+      "updated": "2026-12-23T12:46:18+00:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39023v1",
+      "headline": "Radiology-Pathology Fusion for Multi-Tas",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "高",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.0,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.38876v1",
+      "title": "ShotPath: Evaluating and Improving Photographic Guidance with Before-After Image Pairs",
+      "abstract": "Open-ended photographic guidance requires models to identify problems in a target image and provide actionable advice for improvement. Existing approaches use target image-advice pairs, collected from photography websites or distilled from stronger models, for training and evaluation. However, these text references often omit valid advice or provide vague, insufficiently actionable guidance, limiting both supervision and evaluation. We address these limitations using before-after image pairs from professional photographic tutorials, in which each target image (before) is paired with an expert-improved version (after), providing visual evidence of actionable changes. We introduce ShotPath-Bench, comprising 1,000 real-world before-after pairs across four scene categories, to evaluate whether generated guidance aligns with the actual affected objects and adjustment directions. We further propose ShotPilot, a two-stage framework that first uses Evidence-Problem-Action (EPA) supervision to teach the model foundational photographic knowledge, and then applies Pair-Grounded Preference Construction (PGPC) to derive preferences from a separate set of before-after pairs collected for training, thereby improving the correctness and coverage of guidance through preference alignment optimization. Experiments on ShotPath-Bench and existing benchmarks show that ShotPilot outperforms comparably sized models and consistently improves over its base models across four model families at both the 4B and 8B scales.",
+      "authors": [
+        "Tian Qiu",
+        "Hui Liu",
+        "Kecheng Chen",
+        "Haoliang Li"
+      ],
+      "published": "2026-12-23T11:29:56+00:00",
+      "updated": "2026-12-23T11:29:56+00:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.38876v1",
+      "headline": "ShotPath: Evaluating and Improving Photo",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 4.8999999999999995,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.38919v1",
+      "title": "FRED-SemBench: Evaluating Semantic Reliability in LLM Access to Macroeconomic Data",
+      "abstract": "Access to authoritative financial data does not ensure semantically correct answers: a language model may retrieve a valid observation associated with the wrong series, transformation, unit, or temporal interpretation. We introduce FRED-SemBench, a 200-question benchmark candidate over independently selected Federal Reserve Economic Data (FRED) concepts that separates retrieval failures from semantic data-access failures. We also instantiate Iris, an ontology-backed semantic layer whose versioned concept contracts bind user intent to provider series, transformations, units, temporal semantics, provenance, and declared coverage. A controlled comparison of an unaided model, FRED and Web access, and Iris reveals a reliability trade-off: raw retrieval substantially improves numerical answering while suppressing abstention and reducing clarification accuracy on underspecified queries. Within its pre-declared support set, Iris preserves the numerical benefit, restores clarification behavior, and attains the strongest strict accuracy, suggesting that this trade-off is not intrinsic to data access. These pilot findings motivate evaluating macroeconomic data access jointly in terms of semantic correctness, boundary behavior, coverage, and operational cost.",
+      "authors": [
+        "Wilson Wang",
+        "Chandler Han",
+        "Peter Zhang"
+      ],
+      "published": "2026-12-23T11:49:58+00:00",
+      "updated": "2026-12-23T11:49:58+00:00",
+      "categories": [
+        "cs.CL"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.38919v1",
+      "headline": "FRED-SemBench: Evaluating Semantic Relia",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CL"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.2,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.7,
+      "first_seen": "2026-12-24"
+    },
+    {
+      "arxiv_id": "2612.39655v1",
+      "title": "From Artificial Intelligence to Synthesized Intelligence: Toward Honest, Capable, and Deterministic Cognition",
+      "abstract": "Contemporary artificial intelligence systems compress the surface regularities of human-generated data and continue them with remarkable fluency, yet routinely generate plausible but fabricated content. Recent theoretical work has hardened this into formal bounds: calibrated language models must hallucinate at rates bounded below by training-data singleton statistics; generative error is at least as hard as validity classification while prevailing benchmarks reward confident guessing over abstention; and under general computability-theoretic assumptions, hallucination is formally inevitable. Fabrication is therefore a structural property of making probabilistic continuation the core cognitive operation.\n  This paper develops the architectural case and empirical validation for progressing from Artificial Intelligence (AI) toward Synthesized Intelligence (SI): intelligence constructed through compiled, auditable, and reversible algebraic operations over structured high-dimensional representations. SI systems are designed to be honest (grounded assertion or explicit abstention), capable (compositional binding, structured query, and analogy), and deterministic (bit-exact repeatability). Drawing on human memory, neural computation, formal limits on generative modeling, and Vector Symbolic Architectures (VSA), I present a four-experiment evaluation on a textbook bipolar MAP substrate at D in {1000, 4000, 10000}: calibrated abstention achieves 0/2,000 fabrications (F1 = 1.000) across a 23.6-sigma separation margin; measured SNR tracks sqrt(D/N) while intermediate role cleanup preserves 93.5% two-hop analogy accuracy at N = 200; 100 passes over 2,000 facts are bit-exact with 100% surgical edit accuracy and zero collateral drift; and core operations run in microseconds on CPU.",
+      "authors": [
+        "Kevin McNamara"
+      ],
+      "published": "2026-12-23T18:14:45+00:00",
+      "updated": "2026-12-23T18:14:45+00:00",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.39655v1",
+      "headline": "From Artificial Intelligence to Synthesi",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.0,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 1.4,
+      "first_seen": "2026-12-24"
     }
   ]
 }
