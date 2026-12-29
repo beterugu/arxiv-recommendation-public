@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-12-27T22:48:44.910160+00:00",
-  "source_date": "2026-12-27",
+  "generated_at": "2026-12-29T02:16:15.623756+00:00",
+  "source_date": "2026-12-29",
   "count": 25,
   "papers": [
     {
-      "arxiv_id": "2612.41405v1",
-      "title": "Discriminative Flow Matching: A Teacher-Guided Feature Regularize",
+      "arxiv_id": "2612.41405v2",
+      "title": "Discriminative Flow Matching: A Teacher-Guided Feature Regularizer",
       "abstract": "We investigate whether a teacher-guided latent vector field can serve as a feature-space regularizer for discriminative visual representation learning. We introduce Discriminative Flow Matching (DFM), pairing a strongly augmented student representation with a weakly augmented exponential-moving-average (EMA) teacher representation. A conditional vector field is trained along linear interpolations between the two representations, while a sample-dependent scalar gate scales the predicted residual and an endpoint constraint couples the refined representation to the teacher target. The EMA teacher is used only during training, and on standard CIFAR-100 classification the auxiliary modules can be discarded at inference with minimal accuracy change (our compression, retrieval, and CIFAR-100 pruning evaluations retain the one-step refined feature). Across evaluations on CIFAR-100, CUB-200, FGVC-Aircraft, and Stanford Cars and in ViT-Base scaling, DFM improves over the baseline on most benchmarks, lowers expected calibration error (ECE) on pretrained fine-grained benchmarks, and degrades more gently than Mixup-CutMix, label smoothing, and the baseline under zero-shot structured MLP-channel pruning on CUB-200, FGVC-Aircraft, and CIFAR-100. Furthermore, after recovery fine-tuning under quantization and structured pruning without re-indexing existing database embeddings, DFM achieves $55.67\\pm0.70\\%$ mean un-reindexed top-1 retrieval accuracy ($67.00\\pm0.79\\%$ with 4-bit weights and 8-bit activations) across a 50/50 mixed database, preserving higher mean-centered cosine alignment (0.82) and lower cross-model bias ($34.54\\pm0.80\\%$) than standard regularizers. Finally, training DFM and Mixup-CutMix separately and averaging their predicted probabilities avoids the interference seen under joint training, outperforming both standalone models and joint training on all three tested benchmarks.",
       "authors": [
         "Om Govind Jha",
@@ -14,11 +14,11 @@
         "Ayon Borthakur"
       ],
       "published": "2026-12-24T18:42:00+00:00",
-      "updated": "2026-12-24T18:42:00+00:00",
+      "updated": "2026-12-25T06:05:17+00:00",
       "categories": [
         "cs.CV"
       ],
-      "abs_url": "http://arxiv.org/abs/2612.41405v1",
+      "abs_url": "http://arxiv.org/abs/2612.41405v2",
       "headline": "Discriminative Flow Matching: A Teacher-",
       "one_liner": "",
       "key_points": [],
@@ -37,7 +37,7 @@
         "ai_knowhow": "高"
       },
       "practicality_score": 3.5,
-      "first_seen": "2026-12-25"
+      "first_seen": "2026-12-29"
     },
     {
       "arxiv_id": "2612.41332v1",
@@ -86,47 +86,55 @@
       "first_seen": "2026-12-25"
     },
     {
-      "arxiv_id": "2612.41022v1",
-      "title": "Self Decision Distillation: From Token Prediction to Jev-Like Typed Decision Making",
-      "abstract": "TypeSafe's System-1 model, Jev, matches frontier large language models (LLMs) on System-1 decision tasks at much lower cost and latency. We study LLM2Jev -- how to adapt a pretrained LLM on labeled tasks into a single-pass Jev model to maximize typed decision quality without autoregressive decoding. Since an LLM's accuracy often relies on autoregressive token-by-token reasoning, we ask whether such reasoning can be distilled into fast intuition, i.e., how Jev makes decisions. To this end, we propose Self Decision Distillation (SDD), where an LLM distills its own reasoning into a Jev student initialized from itself with minimal and effective architectural changes. SDD trains the student with (i) a cross-entropy loss over options via a lightweight scoring head and (ii) an auxiliary, option-conditioned next-token prediction loss supervised by self-generated reasoning rationales via the original pretrained language modeling head (discarded at inference). Moreover, an information bottleneck via an attention mask couples rationale supervision with decision readout, leading to better representations for decision making than label-only supervision. Across multiple System-1 benchmarks, SDD improves data efficiency and final performance over label-only fine-tuning and alternative reasoning distillation baselines. Notably, our SDD-fine-tuned Qwen3-4B-Jev surpasses much larger zero-shot frontier LLMs on the LLM game benchmark Orak, while being on average $\\sim 40\\times$ faster and $\\sim 284\\times$ cheaper in end-to-end serving than the second-best, GPT-6.2 Sol.",
+      "arxiv_id": "2612.41873v1",
+      "title": "APUS-Reflex4-10M: A Unified Foundation Architecture for Zero-CoT Multimodal Decision Modeling at 10M-Token Scale",
+      "abstract": "Autonomous agents face three structural barriers under monolithic serving: (i) generation-decision interference when fine-tuning a generalist backbone on structured decisions; (ii) chain-of-thought (CoT) tail latency and overthinking on perceptual or intuitive judgments; and (iii) ultra-long context scaling beyond dense attention capacity.\n  We introduce APUS-Reflex4-10M, a decoupled dual-pathway foundation architecture on a checksum-pinned Qwen4-35B-A3B hybrid MoE spine (35B backbone, 3B active; 30 Gated DeltaNet + 10 global QSA layers). Keeping 100% of original backbone weights invariant, it encodes each input token once per decision and executes refinement passes without re-encoding across three pillars: (1) a dedicated multimodal decision pathway using request-scoped FP32 surgical attention adaptation on 30 projections in L28-L39 (bypassed during generation or isolated in shard 33) feeding a 64.12M bidirectional _DecisionHead over text, GUI screenshots, and 6-frame videos (choice, noul, score); (2) one-pass zero-CoT latent refinement via a 24.20M 6-slot _LatentLoop (T1 -> T2 -> T3) with optional evidence_kv readback (capped at 8,192 tokens); and (3) a 10M-scale sparse memory subsystem integrating HASA-2.0 (Mix-v6G-5G, 20.70M params) and APUS-FlashKV tiered NVMe storage, achieving a verified 10,485,760-token capacity on one H200 with bit-exact parity.\n  On APUS Decision Benchmark V1 Dev (n=5,400; 10,000 total with 4,000 sealed Confirm), APUS-Reflex4-10M (64M/r=64, 101.88M trainable params, 100K gold) reaches 59.63% T3 (+8.00 pp over matched frozen Base 51.63%; NLL 1.048), passes 16/16 exact generation bypass and 0.0 max delta on 32/32 frozen decision probes, and achieves 109-171 ms P50 latency on one H200. We also report a 64M/r=32 six-arm baseline (56.00%, +4.56 pp, 2.19x dual-state counterfactual accuracy), scaling tradeoffs, and four follow-up tracks (F1-F4).",
       "authors": [
-        "Haobo Fu",
-        "Weiming Liu",
-        "Zhengcheng Wang",
-        "Hanlin Yang",
-        "Xinzhe Ni",
-        "Liang Zhu",
-        "Zhe Ni",
-        "Wentao Zhou",
-        "Baofeng Zhang",
-        "Liwen Zhu",
-        "Wenkai Fang",
-        "Yingsha Xie",
-        "Xiliang Zhang",
-        "Xianliang Wang",
-        "Jiahao Wu",
-        "Zihang Ma",
-        "Xincheng Yao",
-        "Haitong Ma",
-        "Stefano V. Albrecht",
-        "Shumin Deng",
-        "Li Shen",
-        "Shuai Li",
-        "Jialin Liu",
-        "Kai Li",
-        "Junliang Xing",
-        "Fangyun Zhou",
-        "Minwen Deng",
-        "Qiang Fu",
-        "Wei Yang"
+        "Yipeng Cheng",
+        "Chuanqi Zhu",
+        "Xu Zhang",
+        "Xiaobo Deng"
       ],
-      "published": "2026-12-24T14:09:50+00:00",
-      "updated": "2026-12-24T14:09:50+00:00",
+      "published": "2026-12-25T07:24:14+00:00",
+      "updated": "2026-12-25T07:24:14+00:00",
       "categories": [
         "cs.AI"
       ],
-      "abs_url": "http://arxiv.org/abs/2612.41022v1",
-      "headline": "Self Decision Distillation: From Token P",
+      "abs_url": "http://arxiv.org/abs/2612.41873v1",
+      "headline": "APUS-Reflex4-10M: A Unified Foundation A",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 22.0,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.7,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41797v1",
+      "title": "SOLAR-MA: Automated ReAct with Planning-Time Determinism and Bounded Repair",
+      "abstract": "Large language model (LLM) agents remain expensive and brittle on long-horizon tasks that combine transient tool failures, missing capabilities, conflicting inputs, and multi-step tool use. Standard ReAct asks the model to decide the next action after every observation, while one-shot planners commit to a long route before observing real tool outputs. We present SOLAR-MA, a plan-centric multi-agent framework that treats the model as a necessary intervention rather than the sole general solver. SOLAR-MA combines (i) a deterministic plan runtime with explicit tool, rule, and merge nodes; (ii) an automated ReAct loop in which one fused LLM call performs semantic reasoning and emits a bounded chunk of deterministic nodes, which is executed before the next semantic boundary; (iii) an Engineer agent that performs branch-scoped repair and verified tool growth for capability gaps; and (iv) immutable task/hard constraints plus no-progress and token-budget guards. On a controlled 336-run benchmark with composite faults and parallel tasks, the plan-graph mainline solves 84/84 tasks versus 82/84 for a legacy state machine, 72/84 for ReAct, and 0/84 for a vanilla LLM, while reducing average tokens by 74.0% relative to the legacy state machine. On GAIA Level-1, the fused automated-ReAct arm solves 36/53 tasks; on a 43-task paired subset where the ReAct baseline completed before an external search-API quota stop, automated ReAct solves 29/43 versus 24/43 for ReAct (+11.6 percentage points; 5 fused-only vs 0 ReAct-only discordant tasks; exact two-sided McNemar p=0.0625), while reducing mean tokens from 682k to 24.6k and avoiding all 60-LLM-call cap failures. We provide a reproducible implementation and report the partial baseline, non-significant two-sided test, and confounds; this preprint will be updated with a fuller 53-task ReAct baseline and component ablations.",
+      "authors": [
+        "Mo Zhang"
+      ],
+      "published": "2026-12-25T05:45:21+00:00",
+      "updated": "2026-12-25T05:45:21+00:00",
+      "categories": [
+        "cs.AI"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41797v1",
+      "headline": "SOLAR-MA: Automated ReAct with Planning-",
       "one_liner": "",
       "key_points": [],
       "tags": [
@@ -143,77 +151,123 @@
         "civil_infra": "なし",
         "ai_knowhow": "高"
       },
-      "practicality_score": 0.7,
-      "first_seen": "2026-12-25"
+      "practicality_score": 7.699999999999999,
+      "first_seen": "2026-12-29"
     },
     {
-      "arxiv_id": "2612.41073v1",
-      "title": "AdaFF-SLAM: Dense Monocular SLAM with Adaptive Feed-forward Mapping",
-      "abstract": "Dense monocular simultaneous localization and mapping (SLAM) is a fundamental problem in robotics. Recent advances in feed-forward models (FFMs) have demonstrated remarkable capabilities in dense geometric reconstruction, opening up new possibilities for dense monocular SLAM. Typically, existing methods sequentially apply pre-trained FFMs to arriving images. The domain gap between training data and target scenes may degrade geometric prediction accuracy, while discrepancies across successive predictions may undermine the global consistency of the reconstructed map. To address these challenges, we propose AdaFF-SLAM, a dense monocular SLAM framework that performs online adaptation of an FFM to improve the accuracy and global consistency of dense reconstruction. Specifically, we leverage known camera intrinsics, together with camera poses and sparse 3D landmarks estimated by a sparse visual SLAM system, to provide geometric supervision for FFM adaptation. We further employ low-rank adaptation (LoRA) to enable parameter-efficient online fine-tuning. Our framework consists of three modules: (1) a sparse SLAM module, which provides real-time camera pose estimation and sparse 3D reconstruction; (2) a local dense mapping module, which employs the adapted FFM to efficiently generate dense local maps for downstream robotic tasks; and (3) an FFM adaptation module, which progressively refines the FFM to improve the global consistency and geometric accuracy of the reconstructed map. To the best of our knowledge, AdaFF-SLAM is the first framework to exploit sparse visual SLAM estimates for online adaptation of FFMs in dense monocular SLAM. Extensive experiments demonstrate that AdaFF-SLAM outperforms state-of-the-art methods in terms of geometric reconstruction quality. Our code will be available.",
+      "arxiv_id": "2612.41823v1",
+      "title": "Will It Flip? Single-Run Detection of Answer Flips in Greedy LLM Inference",
+      "abstract": "Repeated greedy inference with a large language model need not return the same answer. Dynamic batching changes the order of non-associative floating-point reductions, and when the leading token candidates are nearly tied, the resulting perturbation can send a generation down a different path to a different final answer. This answer flipping is well documented but nearly invisible in aggregate accuracy, and the standard remedy, batch-invariant inference, must be applied to every query and slows all of them down. We introduce single-run flip detection, the task of identifying from one inference run the answers that would change if the query were run again. We measure each question's flip probability, the chance that two independent executions disagree. Likely causes of flipping, such as question ambiguity, question difficulty and low model confidence, each explain it only partly. We therefore compare single-run predictors that draw on the prompt, the reasoning trace and the model's hidden states. A simple probe on the final hidden state predicts flip probability best on average across four models and six benchmarks with discrete final answers, suggesting that a single run carries useful signal about which answers will change. Detection makes inference cheaper and more accurate, and evaluation more reliable. Among the 10% of questions the probe scores highest, flips are 3.5 times as frequent as in the full benchmark. On MMLU, re-running only the highest-scored questions with batch-invariant kernels halves the mean flip probability at 17% added latency, and giving them a 20% self-consistency budget recovers 47% of the oracle accuracy gain.",
       "authors": [
-        "Lipu Zhou",
-        "Yaoyun Kang",
-        "Shengkai Sun",
-        "Junxiang Pang"
+        "Qitao Tan",
+        "KL Navaneet",
+        "Joymallya Chakraborty",
+        "Kushal Kumar",
+        "Nicolas Dormont",
+        "Abhishek Dan",
+        "Vidit Bansal"
       ],
-      "published": "2026-12-24T14:46:47+00:00",
-      "updated": "2026-12-24T14:46:47+00:00",
+      "published": "2026-12-25T06:16:37+00:00",
+      "updated": "2026-12-25T06:16:37+00:00",
       "categories": [
-        "cs.RO"
+        "cs.CL",
+        "cs.CV",
+        "cs.LG"
       ],
-      "abs_url": "http://arxiv.org/abs/2612.41073v1",
-      "headline": "AdaFF-SLAM: Dense Monocular SLAM with Ad",
+      "abs_url": "http://arxiv.org/abs/2612.41823v1",
+      "headline": "Will It Flip? Single-Run Detection of An",
       "one_liner": "",
       "key_points": [],
       "tags": [
-        "cs.RO"
+        "cs.CL",
+        "cs.CV",
+        "cs.LG"
       ],
       "who_should_read": [],
       "application_ideas": [],
       "implementation_difficulty": "高",
-      "relevance_score": 17.3,
+      "relevance_score": 16.2,
       "domain_relevance": {
         "drawing_ai": "なし",
-        "bim_cim": "高",
+        "bim_cim": "なし",
         "manufacturing": "なし",
         "civil_infra": "なし",
         "ai_knowhow": "高"
       },
-      "practicality_score": 3.5,
-      "first_seen": "2026-12-25"
+      "practicality_score": 1.4,
+      "first_seen": "2026-12-29"
     },
     {
-      "arxiv_id": "2612.41128v1",
-      "title": "MF-OPD: On-Policy Distillation for Multi-Task Flow VLAs",
-      "abstract": "Vision-language-action (VLA) models have recently achieved remarkable progress through large-scale pretraining followed by supervised fine-tuning and reinforcement learning, particularly with the emergence of flow-based policies. However, existing post-training methods primarily optimize individual manipulation tasks and struggle to extend to multi-task settings. A promising direction is On-Policy Distillation (OPD), which enables continual policy improvement from student-generated trajectories, but adapting OPD to flow-based VLA models remains an open challenge. In this paper, we propose MF-OPD, the first On-Policy Distillation framework for flow-based VLA models, enabling effective multi-task post-training while remaining practical for real-world robotic deployment. Building on the ReinFlow formulation, we recast the deterministic flow sampling process as a stochastic one and derive a per-step on-policy distillation objective over continuous action chunks. To eliminate the need for expensive online teacher interaction, we introduce an Offline Observation Buffer, which preserves on-policy supervision by accumulating observations from student rollouts. Furthermore, we propose Teacher Confidence Weighting to mitigate unreliable supervision under out-of-distribution observations, leading to more stable and effective optimization. Extensive experiments in both simulation and real-world environments demonstrate that MF-OPD consistently outperforms existing post-training baselines on diverse multi-task manipulation benchmarks, achieving an average improvement of 19.3% in simulation and 36.7% on real-world tasks while remaining practical for deployment on physical robots.",
+      "arxiv_id": "2612.41858v1",
+      "title": "CADre: Agentic CAD Reverse Engineering via Programmatic Geometry Inspection",
+      "abstract": "Reverse engineering 3D Computer-Aided Design (CAD) shapes is a fundamental challenge in modern engineering workflows, which aims to recover editable construction sequences from static geometry. Large language models are a natural fit for this task because they can synthesize procedural CAD programs, which can be represented as Python code. However, they cannot natively support 3D CAD as a modality, since there are no pretraining data comparable in scale and diversity to image and text data. Prior work bridges this modality gap by training 3D encoders to align geometry with the language model. Yet the alignment is itself a difficult task due to data scarcity, and these approaches tie the encoder to a fine-tuned model, precluding the use of frozen frontier LLMs. We observe that CAD geometry need not be learned as a new modality. An LLM can write programs to read or estimate its structures and dimensions, and render it to grasp the overall shape, so the input arrives entirely as text and images. Building on this observation, we propose CADre, a multi-agent framework for CAD reverse engineering that equips frontier LLMs with a Python environment and a renderer, allowing them to look at and query CAD shapes directly without training a 3D encoder. In our system, a cadre of specialized agents investigate the target geometry, generate CAD programs, and verify the resulting reconstructions collaboratively. Experiments on three CAD datasets show that our system substantially outperforms prior state-of-the-art methods by up to 39 IoU points on the hardest shapes.",
       "authors": [
-        "Yifan Chang",
-        "Jiangnan Shao",
-        "Xiaofeng Wang",
-        "Guosheng Zhao",
-        "Xinyu Zhou",
-        "Hengtao Li",
-        "Boyuan Wang",
-        "Guan Huang",
-        "Zheng Zhu",
-        "Xingang Wang"
+        "Chung-Shien Brian Wang",
+        "Ruyu Wang",
+        "Jonas Kälble",
+        "Dan Zhang",
+        "Jiayi Wang"
       ],
-      "published": "2026-12-24T15:30:43+00:00",
-      "updated": "2026-12-24T15:30:43+00:00",
+      "published": "2026-12-25T07:04:00+00:00",
+      "updated": "2026-12-25T07:04:00+00:00",
       "categories": [
-        "cs.RO"
+        "cs.CV"
       ],
-      "abs_url": "http://arxiv.org/abs/2612.41128v1",
-      "headline": "MF-OPD: On-Policy Distillation for Multi",
+      "abs_url": "http://arxiv.org/abs/2612.41858v1",
+      "headline": "CADre: Agentic CAD Reverse Engineering v",
       "one_liner": "",
       "key_points": [],
       "tags": [
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 16.0,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 1.4,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41881v1",
+      "title": "Scaling Physical Intelligence through Verifiable Experience",
+      "abstract": "Deploying physical intelligence in the real world faces a practical dilemma. End-to-end policies demand massive demonstration data whenever tasks change, whereas running frontier models live in the control loop introduces latency and recurring API bills that are untenable for customers. We address both bottlenecks by front-loading frontier-model exploration into parallel simulation. By scaling verifiable experience offline, our system turns open-ended model reasoning into reliable local policies that run on-device with lightweight perception models, requiring zero cloud inference at deployment. To ensure this simulated experience transfers to the real world, we introduce a closed-loop Recursive Self-Improvement (RSI) pipeline. It first reconstructs physics-calibrated simulation scenes from real captures. Within these scenes, an agent evolves policies using only hardware-available sensors under injected noise, blocking privileged simulator shortcuts. Converged policies then deploy zero-shot onto physical hardware without rewrites. In turn, real-world rollouts form a closed experience loop that enables the agent to continuously self-improve the system. What generalizes in this paradigm is the self-improving loop itself, not a single universal policy: given any verifiable environment, the same RSI engine rapidly discovers high-performing controllers without demonstrations. It reaches 100.0% on LIBERO (87.7% on LIBERO-Plus, 87.6% on LIBERO-PRO 1.0, and 79.3% on Pro 2.0), 80.08% on NVIDIA RoboLab-120, 86.6% on RoboDojo, and 94.80% on RoboTwin 2.0, and extends directly beyond robotics to autonomous driving, scoring 95.84 PDMS on NAVSIM v1 and 56.98 Combined EPDMS on NAVSIM v2. In this report, we detail the complete RSI architecture, verification protocols, and empirical insights behind these evolved policies.",
+      "authors": [
+        "Wei Chen",
+        "Ruihao Xiao",
+        "Rufeng Xiao",
+        "Zihan Yang",
+        "Aoxiang Gong",
+        "Boran Zhang",
+        "Jae Kyu Choi",
+        "Jiayu Wu",
+        "Jieqi Chen",
+        "Xinhai Sun"
+      ],
+      "published": "2026-12-25T07:31:37+00:00",
+      "updated": "2026-12-25T07:31:37+00:00",
+      "categories": [
+        "cs.AI",
+        "cs.RO"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41881v1",
+      "headline": "Scaling Physical Intelligence through Ve",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI",
         "cs.RO"
       ],
       "who_should_read": [],
       "application_ideas": [],
       "implementation_difficulty": "高",
-      "relevance_score": 17.0,
+      "relevance_score": 15.8,
       "domain_relevance": {
         "drawing_ai": "なし",
         "bim_cim": "なし",
@@ -222,225 +276,7 @@
         "ai_knowhow": "高"
       },
       "practicality_score": 5.6,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.41283v1",
-      "title": "HyLin: Modality-Aware Hybrid Attention for Efficient Long-Context Vision-Language Models",
-      "abstract": "While large vision-language models scale to ultra-long sequences, the quadratic complexity of softmax attention becomes a severe bottleneck for both multimodal understanding and video generation. Existing inter-layer hybrids retain expensive full-attention layers, uniform intra-layer hybrids ignore modality-specific structure, and sparse video methods often preserve the full KV cache. We argue that efficient attention must combine global context compression with exact token-level retrieval. Our analysis reveals substantial heterogeneity across modalities, heads, and depth: visual rows are often diffuse and compressible, whereas text rows motivate exact token-level retrieval, and heterogeneous cross-modal mass makes universal replacement unsafe. We therefore propose HyLin, a Hybrid Linear architecture centered on a modality-routed hybrid attention module, HLWA. In replaceable VLM layers, HLWA routes visual queries through a constant-state global Linear Attention stream and applies causal softmax attention over the full text prefix, and then restores multimodal row order. Theory-guided calibration and downstream sensitivity identify high-risk layers, with 25% retained as full attention. A four-stage curriculum performs operator alignment, layer selection, vision-language distillation, and supervised fine-tuning. For video DiTs, we instantiate the principle of combining global compression with exact retrieval with a distinct bidirectional operator. HyLin-7B closely tracks its full-attention teacher on numerous benchmarks while delivering $2.1\\times$ prefill and $3.6\\times$ decode speedup together with $3.4\\times$ memory reduction at 64K tokens; the video-DiT variant accelerates HunyuanVideo-13B by $1.94\\times$ with competitive VBench quality.",
-      "authors": [
-        "Xuerui Qiu",
-        "FangZhi Zhong",
-        "Shaowei Gu",
-        "Jianing Liu",
-        "JiaKui Hu",
-        "Jiabo Tong",
-        "Anjie Hu",
-        "Yitong Duan",
-        "Bo XU",
-        "Guoqi Li"
-      ],
-      "published": "2026-12-24T17:16:04+00:00",
-      "updated": "2026-12-24T17:16:04+00:00",
-      "categories": [
-        "cs.AI"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.41283v1",
-      "headline": "HyLin: Modality-Aware Hybrid Attention f",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.AI"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 16.7,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 3.5,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.40937v1",
-      "title": "Aircraft Conceptual Design Chat (ACDC): An Agentic GraphRAG Framework Bridging Requirements and Design",
-      "abstract": "Aircraft conceptual design requires deriving a consistent set of design variables from partly qualitative stakeholder requirements. Existing sizing and multidisciplinary design frameworks generally assume that this derivation is complete, leaving the process insufficiently structured and difficult to trace. This study presents a large language model (LLM) multi-agent framework employing the house of quality (HoQ) to explicitly assess requirement-to-design relationships and prioritize design decisions. The framework integrates an aircraft reference library and engineering knowledge retrieved from a knowledge graph (KG) to sequentially determine quantitative design variables. An anonymized leave-one-out cross-validation protocol with aircraft-family exclusion is adopted to mitigate information leakage without requiring control over LLM pretraining. Evaluations cover in-distribution (ID) business jets, commercial and military transports, and out-of-distribution (OOD) unmanned aircraft. Under ID conditions, the framework achieves a median prediction error of 9.6%, outperforming Raymer based methods and remaining competitive with the data driven method. Under OOD conditions, the framework achieves a median prediction error of 43%, compared with 102% for the data driven method. Its relative advantages become more apparent when suitable reference aircraft are scarce or underlying design relationships differ. Ablation studies highlight the complementary roles of individual components, with the HoQ supporting prediction completeness and KG retrieval enhancing engineering design reasoning. Evaluations using commercial LLMs demonstrate applicability across different models. The framework establishes a systematic, traceable, and repeatable design procedure for translating stakeholder requirements into aircraft design specifications with reduced reliance on manual engineering effort.",
-      "authors": [
-        "Jinsu Ra",
-        "Sunwoong Yang",
-        "Namwoo Kang"
-      ],
-      "published": "2026-12-24T12:59:18+00:00",
-      "updated": "2026-12-24T12:59:18+00:00",
-      "categories": [
-        "cs.AI"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.40937v1",
-      "headline": "Aircraft Conceptual Design Chat (ACDC): ",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.AI"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 16.5,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 5.6,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.41272v1",
-      "title": "Semantically-guided Dynamic Metric Learning for Zero-Shot Urban Traffic State Inference: Leveraging LLM-Augmented Knowledge Graphs",
-      "abstract": "Comprehensive traffic state awareness is essential for modern transportation management, yet full sensor coverage across urban transportation systems remains impractical due to cost constraints. To bridge this gap, this study targets zero-shot urban traffic state inference for unseen nodes lacking detector deployment by proposing a Semantically-guided Dynamic Metric Learning (SDML) framework. Unlike existing methods tied to spatial proximity, SDML constructs a Large Language Model (LLM)-augmented Knowledge Graph (KG) to model traffic nodes as semantic entities within the heterogeneous contexts shaping urban traffic dynamics. It synergizes structured KG representation with the powerful semantic reasoning of LLMs, yielding semantic embeddings as node priors through KG embedding techniques. Building upon these priors, SDML develops a dynamic metric learning model that characterizes traffic state similarities between nodes within a latent metric space. To capture time-varying traffic state correlations among nodes, this model extends conventional metric learning by conditioning learned metrics on temporal contexts, enabling dynamic similarity quantification. The similarity-based formulation inherits the strong generalization capability of metric learning, while achieving remarkable superiority in computational complexity, inference efficiency and model interpretability. Validation on real-world traffic flow and parking datasets demonstrates that SDML outperforms state-of-the-art baselines, including LLM-based approaches. Furthermore, its lightweight design enables millisecond-level inference at low computational cost, especially compared with methods that require LLMs at inference time.",
-      "authors": [
-        "Guilong Li",
-        "Qionghua Liao",
-        "Junlin He",
-        "Hanyu Sun",
-        "Zihan Wan",
-        "Wei Ma"
-      ],
-      "published": "2026-12-24T17:09:50+00:00",
-      "updated": "2026-12-24T17:09:50+00:00",
-      "categories": [
-        "cs.LG"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.41272v1",
-      "headline": "Semantically-guided Dynamic Metric Learn",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.LG"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 16.0,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 8.399999999999999,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.40836v1",
-      "title": "TailNLG: A Multilingual Benchmark Addressing Verbalization of Long-Tail Entities",
-      "abstract": "Automatic verbalization of structured knowledge is a key task for making knowledge graphs accessible to non-expert users and supporting Retrieval-Augmented Generation systems. Although recent advances in Data-to-Text generation have improved multilingual coverage, little attention has been paid to potential biases in the verbalization of rare entities, frequently known as long-tail entities. In this work, we present the first systematic study of long-tail entities in Data-to-Text generation. We introduce TailNLG, a new multilingual benchmark in English, Italian, and Spanish, built from Wikidata and covering entities with varying levels of popularity. We evaluated three different families of large language models in zero-shot and few-shot settings and compared their performance on rare versus common entities. Our results show that large language models (LLMs) tend to produce lower-quality verbalizations for data units containing long-tail entities, highlighting the need for benchmarks that cover entities across a diverse range of popularity levels.",
-      "authors": [
-        "Lia Draetta",
-        "Michael Oliverio",
-        "Virginia Ramón-Ferrer",
-        "Pier Felice Balestrucci",
-        "Flaviana Corallo",
-        "Carlos Badenes-Olmedo",
-        "Alessandro Mazzei",
-        "Marco Antonio Stranisci",
-        "Rossana Damiano"
-      ],
-      "published": "2026-12-24T11:46:06+00:00",
-      "updated": "2026-12-24T11:46:06+00:00",
-      "categories": [
-        "cs.CL",
-        "cs.AI"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.40836v1",
-      "headline": "TailNLG: A Multilingual Benchmark Addres",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.CL",
-        "cs.AI"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 16.0,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 0.7,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.40796v1",
-      "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
-      "abstract": "While multimodal large language models (MLLMs) have unlocked scaling in the digital world, the path toward physical intelligence remains fragmented across vision-language-action models, world-action models, and action-conditioned world models. Beneath this fragmentation lies a foundational question: what learning objective and architecture make Physical AI scalable? Just as language-centric next-token prediction underpins MLLMs, this research explores the same rationale for physical intelligence, i.e., action-centric learning. Through self-supervised next-latent prediction over physical interaction sequences while decoding actions alone without pixel generation, a self-contained objective unifies representation learning, world modeling, and policy pretraining in latent space---a paradigm we term Representation-Action-World (RAW) learning. Realizing this principle demands a physics-native architecture beyond the abstractions of Digital AI. We introduce World Transformer (WoT), a space-time-action backbone featuring native 4D modeling across arbitrary sensors, ViT-free multimodal latent fusion towards scalable encoding, and arbitrary-dimensional, variable-length action chunk generation for heterogeneous embodiments. Together, they give rise to ORIGIN-0, the first physics-native foundation model pretrained in a truly end-to-end regime---entirely from scratch, without knowledge distillation, and in a single stage---powered by a universal data engine unifying 28,000 hours of driving, manipulation, navigation, and egocentric data. At a compact 1B-parameter scale, ORIGIN-0 transfers seamlessly across autonomous driving and embodied applications. To our knowledge, it is the first end-to-end Joint-Embedding Predictive Architecture (JEPA) to achieve frontier performance on non-toy, multi-domain Physical AI benchmarks, establishing a shared foundation across diverse tasks and embodiments.",
-      "authors": [
-        "Zikang Zhou",
-        "Chantong Wang",
-        "Hongxin Chen",
-        "Liang Zhong",
-        "Yangxin Wu",
-        "Yiming Wan",
-        "Bin Zhang",
-        "Ruixiang Sun",
-        "Yi Sun",
-        "Kai Liang",
-        "Ruoyu Chen",
-        "Hua Hu",
-        "Xingtai Gui",
-        "Chuangrong Chen",
-        "Jianming Li",
-        "Hao Sun",
-        "Haokun Wang",
-        "Linjunhao Xiao",
-        "Lu Zhang",
-        "Wei Zhang",
-        "Zhaoyuan Zou",
-        "Zichao Guo",
-        "Peiliang Li",
-        "Xiaozhi Chen"
-      ],
-      "published": "2026-12-24T11:18:07+00:00",
-      "updated": "2026-12-24T11:18:07+00:00",
-      "categories": [
-        "cs.AI",
-        "cs.CV",
-        "cs.RO"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.40796v1",
-      "headline": "ORIGIN-0: Embracing Action-Centric Physi",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.AI",
-        "cs.CV",
-        "cs.RO"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 16.0,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 2.0999999999999996,
-      "first_seen": "2026-12-25"
+      "first_seen": "2026-12-29"
     },
     {
       "arxiv_id": "2612.41372v1",
@@ -489,27 +325,109 @@
       "first_seen": "2026-12-25"
     },
     {
-      "arxiv_id": "2612.40753v1",
-      "title": "Calibrated Refusal Optimization for Multimodal Tool-Use Agents",
-      "abstract": "Multimodal tool-use agents have solved complex multimodal reasoning tasks beyond their initial perceptual capabilities. However, this work shows that agentic fine-tuning can sharply degrade their ability to recognize unanswerable questions, a phenomenon we term refusal collapse. We present Rotus, a post-training calibration stage that equips existing agents, including CoF, DeepEyesV2, and Metis, with more reliable refusal behavior. Our calibration and reason rewards jointly assign credit to valid refusals that identify the specific missing evidence. We further introduce a complementary tool-use reward that penalizes extra interaction steps relative to the shortest successful tool-using rollout for each query. We also build HARD and HARD-X, tool-demanding benchmarks to train and evaluate refusal behavior. Extensive experiments show that Rotus surprisingly lifts refusal reliability and accuracy on answerable questions across HARD-X, MoHoBench, VizWiz, POPE, and MM-SafetyBench in zero-shot settings.",
+      "arxiv_id": "2612.41852v1",
+      "title": "DIVE-Mapping: Metric-Divergence-Guided Large-Scale Multi-Session LiDAR Mapping",
+      "abstract": "Multi-session LiDAR mapping aligns independent trajectories while keeping overlapping scans geometrically consistent. Pose graph optimization (PGO) corrects trajectory drift without eliminating point-cloud misalignment, whereas global LiDAR bundle adjustment (BA) scales poorly and local BA struggles with region selection, subproblem size control, and globally consistent fusion. We present DIVE-Mapping, a metric-divergence-guided framework for large-scale multi-session mapping. Evaluated directly on registered point clouds, metric divergence and its pose-information matrix provide a physically interpretable geometric criterion jointly capturing alignment evidence strength and directional observability across heterogeneous LiDARs and optimization stages. From coarsely aligned trajectories, DIVE-Mapping extracts and verifies continuous overlap regions, uses pre-BA information to split large regions into size-controlled, strongly coupled subproblems for local spatial BA, and weights global PGO factors with post-BA information to propagate local refinements across sessions without per-dataset tuning. Across public and self-collected datasets spanning five LiDAR types with a single parameter set, it outperforms multi-session SLAM, map-merging, and BA baselines in trajectory accuracy, map quality, and global relocalization, reducing average absolute trajectory error by $51.5\\%$ while running up to $6.0\\times$ faster and using up to $59.7\\%$ less peak memory than hierarchical BA.",
       "authors": [
-        "Hyemin Boo",
-        "Yeongeun Byeon",
-        "Jiyoung Lee"
+        "Xiaoyi Zhong",
+        "Lijie Wang",
+        "Xieyuanli Chen",
+        "Yuxin Fan",
+        "Shuhang Ji",
+        "Kenghou Hoi",
+        "Qianhao Wang",
+        "Jialiang Hou",
+        "Fei Gao"
       ],
-      "published": "2026-12-24T10:54:28+00:00",
-      "updated": "2026-12-24T10:54:28+00:00",
+      "published": "2026-12-25T06:57:52+00:00",
+      "updated": "2026-12-25T06:57:52+00:00",
       "categories": [
-        "cs.CV",
-        "cs.AI"
+        "cs.RO"
       ],
-      "abs_url": "http://arxiv.org/abs/2612.40753v1",
-      "headline": "Calibrated Refusal Optimization for Mult",
+      "abs_url": "http://arxiv.org/abs/2612.41852v1",
+      "headline": "DIVE-Mapping: Metric-Divergence-Guided L",
       "one_liner": "",
       "key_points": [],
       "tags": [
-        "cs.CV",
-        "cs.AI"
+        "cs.RO"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 15.0,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "高",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 3.5,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41708v1",
+      "title": "MoganOCR-TR and TurkishOCR-Bench: A Vision-Language OCR Model and a Page-Level Benchmark for Turkish Document Parsing",
+      "abstract": "Open OCR models are trained mostly on English and Chinese documents, and the small ones make many errors on Turkish letters, handwriting and degraded scans. Metrics based on edit distance average these errors out. On a page of 2,000 characters, 32 wrong characters lower the score by only 1.6 points. In our data, about 41 percent of the errors on Turkish characters turn one valid word into another, which a spell checker does not catch. We present a model and a benchmark for Turkish document OCR. MoganOCR-TR is a 2B-parameter vision-language model that converts a page image into Markdown with HTML tables and LaTeX formulas. It was obtained by fine-tuning all weights of Qwen3.5-2B on 357,763 samples, 77 percent of them Turkish. TurkishOCR-Bench contains 488 difficult pages from 368 documents in 10 categories, with transcriptions checked word by word by three annotators. The benchmark score is the mean of a text, a table and a formula component. The text component combines the pass rate of automatic unit tests with an estimate of how much correction a page needs. We evaluate 18 models. GPT-6.1 Sol has the highest score (96.2). MoganOCR-TR scores 89.9, compared with 51.0 for its base model, and ranks fourth overall and second on text. Model weights, page images, unit tests and all model outputs are publicly available.",
+      "authors": [
+        "Furkan Yilmaz",
+        "Habibe Aleyna Tasdemir",
+        "Muhammed Faruk Gozay"
+      ],
+      "published": "2026-12-25T03:22:41+00:00",
+      "updated": "2026-12-25T03:22:41+00:00",
+      "categories": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41708v1",
+      "headline": "MoganOCR-TR and TurkishOCR-Bench: A Visi",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI",
+        "cs.CL",
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 14.7,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.7,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41482v1",
+      "title": "ReBound: Readout-Aware Boundary Pruning for Efficient Mamba Prefill",
+      "abstract": "Mamba language models make autoregressive decoding efficient, but prefill still processes every prompt token through every layer. We propose ReBound, a training-free readout-aware boundary pruning method that runs the selected Mamba layer at full length and then removes low-impact boundary representations before downstream layers. Its score combines channel-mean $Δ$, selective-update energy, and proximity to the final autoregressive readout, while a calibration-only KL sweep selects the earliest behaviorally safe pruning layer. At 10% FLOP reduction on Mamba-1 2.8B, ReBound reaches 68.0% average lm-evaluation-harness accuracy, only 0.62 points below baseline, and raises WikiText-103 continuation perplexity by only 0.61%. A complete seven-way score ablation shows that the full $Δ+E+P$ score is best, and calibration generalizes across architectures, with sharp safe-layer transitions at L44 for Mamba-1 2.8B and L52 for Mamba-2 2.7B. On five LongBench tasks, ReBound preserves long-context quality substantially better than $Δ$-only DTP on both architectures. Measured hardware performance at a separate, approximately 14.8% prefill-FLOP-reduction operating point gives $1.15\\times$ latency speedup and $1.157\\times$ throughput improvement; measured benefits depend on the batch size, sequence length, and pruning budget. These results show that Mamba token compression should preserve the final readout rather than rely on local token importance alone.",
+      "authors": [
+        "Apurba Prasad Padhy",
+        "Jinhyeok Park",
+        "Han Cho",
+        "Fernando Camacho",
+        "Saibal Mukhopadhyay"
+      ],
+      "published": "2026-12-24T19:10:12+00:00",
+      "updated": "2026-12-24T19:10:12+00:00",
+      "categories": [
+        "cs.AI",
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41482v1",
+      "headline": "ReBound: Readout-Aware Boundary Pruning ",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.AI",
+        "cs.LG"
       ],
       "who_should_read": [],
       "application_ideas": [],
@@ -522,8 +440,90 @@
         "civil_infra": "なし",
         "ai_knowhow": "高"
       },
+      "practicality_score": 0.7,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41960v1",
+      "title": "Don't Wait for the Brain: Latency-Aware Plan Prefetching and Re-grounding for Hierarchical VLA Agents",
+      "abstract": "Hierarchical robot agents pair a slow vision-language planner with a fast vision-language-action (VLA) policy. If the robot waits for each plan, planner latency multiplies completion time; if it plans ahead, cached plans carry stale coordinates and lookahead the planner does not yet know. We present a scheduler that needs no retraining of planner or VLA and requests plans before they are needed, chooses how far ahead to plan from the planner's lookahead accuracy, the remaining time and the latency, and re-grounds cached subgoals on the current image at adoption. A strong alternative is to select a fixed rule for each deployment condition on validation. In closed-loop simulation on a manipulation benchmark with injected latency, our scheduler matches such a selector with real planners without the per-condition search (the selector is up to 6 points better with a synthetic planner); when latency or deadline change after selection, the frozen selected rule falls behind in 15 of 18 transfers, by up to 38 points after a latency change and 12 after a deadline change, while the scheduler adapts at run time. With learned planner, grounder and completion detector and measured computation, the gain persists for a 17.6 s reasoning planner (on-time success 2.9% to 9.7%); no statistically significant improvement was observed with the 1.4 s local planner. Absolute success with fully learned components remains low.",
+      "authors": [
+        "Junyan Liu",
+        "Cheng Peng",
+        "Song Hu",
+        "Kun Zou",
+        "Peijie Huang",
+        "Bowen Zhang",
+        "Xiaojiang Peng",
+        "Ah Chung Tsoi"
+      ],
+      "published": "2026-12-25T08:52:16+00:00",
+      "updated": "2026-12-25T08:52:16+00:00",
+      "categories": [
+        "cs.RO",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41960v1",
+      "headline": "Don't Wait for the Brain: Latency-Aware ",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.RO",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 14.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.7,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41675v1",
+      "title": "PHIDet: Profile-Guided Head Intervention for Few-Shot Remote Sensing Object Detection",
+      "abstract": "Few-shot remote sensing object detection requires a pretrained detector to use visual cues that may remain latent under limited supervision. In GroundingDINO, masking a single attention head can either improve or degrade detection, raising the question of how to use this variation during adaptation. We propose PHIDet, which uses the change in detection accuracy after masking each head to guide both fine-tuning and inference. Interventional Head Profiling (IHP) measures the signed change in mean average precision (mAP) for each of 240 heads on a validation set. Profile-Guided Stochastic Regularization (PGSR) masks heads less often when their removal hurts detection and more often when it improves detection. Profile-Guided Deter- ministic Masking (PGDM) reuses the same scores at inference to suppress heads whose removal improved mAP beyond a fixed threshold. On the held-out test sets, PHIDet improves over the GroundingDINO baseline by 3.4 to 4.8 mAP points on DIOR and 3.5 to 8.1 points on NWPU-VHR-10 across the evaluated shot settings.",
+      "authors": [
+        "Yimeng Tao",
+        "Yan Ding",
+        "Bo Mo",
+        "Dawei Li"
+      ],
+      "published": "2026-12-25T02:39:42+00:00",
+      "updated": "2026-12-25T02:39:42+00:00",
+      "categories": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41675v1",
+      "headline": "PHIDet: Profile-Guided Head Intervention",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV",
+        "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 14.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
       "practicality_score": 2.0999999999999996,
-      "first_seen": "2026-12-25"
+      "first_seen": "2026-12-29"
     },
     {
       "arxiv_id": "2612.41368v1",
@@ -569,37 +569,36 @@
       "first_seen": "2026-12-25"
     },
     {
-      "arxiv_id": "2612.41213v1",
-      "title": "PointCRO: Class-Competition Relative Optimization for Point Cloud Segmentation",
-      "abstract": "Current regularization methods for point cloud segmentation typically rely on surrogate objectives defined over feature geometry or output distributions. Our diagnostics show that improvements in these objectives do not consistently translate into higher segmentation accuracy, motivating explicit modeling of point-wise class competition. We observe that many prediction errors arise from imbalanced competition among the ground-truth class, the most competitive incorrect class (TopWrong), and the remaining classes. To address this issue, we propose PointCRO, a prediction-state-aware fine-tuning framework that combines reward-based output regulation with representation-level regularization. Specifically, Class-Group Relative Optimization (CGRO) formulates each point prediction as a class competition and uses competition-aware relative rewards to rebalance the ground-truth, TopWrong, and remaining classes, directly correcting unfavorable prediction states rather than optimizing generic output statistics. Reward-guided Feature-level Kullback--Leibler (RFKL) regularization transfers these reward-induced preferences to pairwise feature relations, aligning representation structure with the desired competition dynamics and stabilizing the resulting prediction correction. Experiments across multiple benchmarks demonstrate consistent improvements in semantic segmentation performance. Endpoint prediction-transition analyses further show that PointCRO better balances error correction and the preservation of correct predictions, supporting prediction-state-aware class competition as a more direct optimization target and reducing the mismatch between surrogate regularization gains and segmentation improvements.",
+      "arxiv_id": "2612.41717v1",
+      "title": "Reliability-Aware Temporal Multimodal Fusion of LiDAR and 4D Radar for Adverse-Weather 3D Object Detection",
+      "abstract": "Robust 3D object detection under adverse weather conditions is critical for safe autonomous driving. Weather-robust 4D Radar can effectively mitigate challenges such as the loss of foreground points that occur with LiDAR under adverse weather conditions. Nevertheless, 4D Radar suffers from limitations such as low resolution, which makes LiDAR and 4D Radar fusion still struggle to fully observe targets under adverse weather conditions in individual frames. To address the limitations of individual observations, this work presents the first multi-frame temporal information fusion for LiDAR-4D Radar 3D object detection in adverse weather. However, multi-frame temporal fusion of LiDAR and 4D Radar in adverse weather faces two key challenges: the accumulation of temporal noises and unreliable historical observations. Consequently, naive temporal fusion of LiDAR and 4D Radar brings little or no gain and can even underperform the single-frame baseline. To address these challenges, we propose TMF, a multi-frame temporal fusion framework for adverse-weather 3D object detection. First, instead of treating all frames as equally valid evidence, the Temporal Radar Denoising (TRD) block performs reliability-aware temporal reweighting, discounting clutter at aggregation time so that noise no longer accumulates across frames. Subsequently, the Radar-Guided Temporal Compensation (RGTC) block performs sparsity-guided cross-modal retrieval, querying historical LiDAR features where 4D Radar reveals missing observations, and the Degradation-aware Gated Prior Fusion (DGPF) block gates the retrieved features against the current frame to focus on the important information. Extensive experiments on the K-Radar show the effectiveness of TMF under adverse weather conditions, achieving an average AP_3D gain of 6.49% over the original L4DR in adverse weather. Code: https://github.com/Odyssey1217/TMF.",
       "authors": [
-        "Xinxing Yu",
-        "Tianshun Han",
-        "Yuzhong Wang",
-        "Yunqing Jiang",
-        "Zhuotao Xu",
-        "Liying Yang",
-        "Hao Mo",
-        "Caichun Cen",
-        "Yong Ren",
-        "Yanyan Liang"
+        "Weikang Gu",
+        "Hongwei Lin",
+        "Xiaolu Chen",
+        "Xun Huang",
+        "Zhihong Liu",
+        "Chenglu Wen",
+        "Cheng Wang"
       ],
-      "published": "2026-12-24T16:26:31+00:00",
-      "updated": "2026-12-24T16:26:31+00:00",
+      "published": "2026-12-25T03:34:48+00:00",
+      "updated": "2026-12-25T03:34:48+00:00",
       "categories": [
-        "cs.CV"
+        "cs.CV",
+        "cs.LG"
       ],
-      "abs_url": "http://arxiv.org/abs/2612.41213v1",
-      "headline": "PointCRO: Class-Competition Relative Opt",
+      "abs_url": "http://arxiv.org/abs/2612.41717v1",
+      "headline": "Reliability-Aware Temporal Multimodal Fu",
       "one_liner": "",
       "key_points": [],
       "tags": [
-        "cs.CV"
+        "cs.CV",
+        "cs.LG"
       ],
       "who_should_read": [],
       "application_ideas": [],
       "implementation_difficulty": "高",
-      "relevance_score": 14.5,
+      "relevance_score": 14.3,
       "domain_relevance": {
         "drawing_ai": "なし",
         "bim_cim": "高",
@@ -607,8 +606,122 @@
         "civil_infra": "なし",
         "ai_knowhow": "高"
       },
-      "practicality_score": 6.3,
-      "first_seen": "2026-12-25"
+      "practicality_score": 5.6,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41870v1",
+      "title": "Where Does the Adapter Go? Disentangling Sub-Step Deletion from Group-Scale Collateral Damage in Quantized LoRA Merging via Subspace-Compensated Folding",
+      "abstract": "Low-rank adaptation (LoRA and QLoRA) trains a rank-$r$ update $Δ= (α/r) B A$ over group-quantized weights $W_0 \\in \\mathcal{Q}_{b,G}$, yet deployment forces a trade-off: an unmerged floating-point sidecar adds 27.7%-31.4% batch-1 latency on embedded models, whereas naive dequantize-merge-requantize (DMR) into 3-4-bit weights degrades accuracy. Prior work conflates sub-step entrywise deletion with scale-perturbation drift on untouched base weights and lacks a calibration-free fix for unconstrained adapters. We close both gaps. First, an eight-arm counterfactual protocol with a No-Adapter Requantization Control snaps $W_0$ onto DMR's post-merge scales before attaching exact $Δ$, proving via the Sub-Step Deletion Law $p_{\\mathrm{del}}(κ_g) = \\mathrm{erf}((2\\sqrt{2}κ_g)^{-1})$ (0.05 pp MAE across 34 configurations) that 98%-100% of 3-4-bit LoRA entries vanish inside half a grid step while weight Frobenius error anticorrelates with KL divergence ($ρ_{\\mathrm{Spearman}} = -0.83$ to $-0.91$). Second, Subspace-Compensated Folding (SCF-Merge) pairs Scale-Aware Grid Optimization (SAGO) with Woodbury $O(d_{\\mathrm{in}} r^2)$ Cholesky error feedback on a Rayleigh-normalized Adapter-Gramian $H_{\\mathrm{free}} = I + η\\tilde{F}^\\top \\tilde{F}$. Using zero calibration data and zero extra runtime bytes, SCF-Merge cuts 4-bit post-merge KL divergence by 75.7%-87.9% (95.1%-97.3% calibrated) across Qwen2.5-1.5B, SmolLM2-1.7B, and Pythia-1.4B (5 seeds) and by 82.2%-95.8% on production Shoonya-350M Rank-64 specialists.",
+      "authors": [
+        "Sandeep Kunkunuru",
+        "Madhulatha Mandarapu"
+      ],
+      "published": "2026-12-25T07:19:30+00:00",
+      "updated": "2026-12-25T07:19:30+00:00",
+      "categories": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41870v1",
+      "headline": "Where Does the Adapter Go? Disentangling",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.LG",
+        "cs.AI",
+        "cs.CL"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.8,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 2.0999999999999996,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41767v1",
+      "title": "SPOT-FM: A Zero-Shot Hypothesis Test for Tabular Anomalies via In-Context Synthetic Contrasts",
+      "abstract": "We formulate zero-shot tabular anomaly detection as a composite hypothesis test. $H_0$ states that a fresh query row is drawn from a reference distribution. The alternative is defined by a sampler law. We present SPOT-FM, whose frozen Tab2D predictions serve as a learned, data-adaptive test statistic, instantiated from a user-supplied reference set with no per-dataset training. The test's alternative hypothesis is constructed via minimal-subset perturbation of a fresh inlier row. We prove a data-dependent lower bound on the probability that a uniform-sampler contrast exits the empirical quantile box (Thm. G.1), establish invariance of the test statistic under permutations of the constructed labeled support (Thm. G.5), and decompose deployment risk into pre-training risk, task shift, and a signed sampler-label residual (Prop. G.6). Inference averages predictions over 216 configurations. A split-conformal rank against held-out inliers controls the per-query false-positive rate when those inliers and the null query are exchangeable given the fixed support. On 17 tabular benchmarks SPOT-FM obtains 0.912 average AUC-ROC and 0.735 AUC-PR. Its scores exceed the reported FoMo-0D values (Shen et al., 2025) on 12/17 datasets on each metric, with higher mean AUC-ROC and lower mean AUC-PR.",
+      "authors": [
+        "Mayank Jauhari",
+        "Amir Raza",
+        "Abishek Sankararaman",
+        "Anurag Tripathi",
+        "Vipul Joshi",
+        "Vikash Sharma",
+        "Boris N. Oreshkin"
+      ],
+      "published": "2026-12-25T04:51:57+00:00",
+      "updated": "2026-12-25T04:51:57+00:00",
+      "categories": [
+        "cs.LG"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41767v1",
+      "headline": "SPOT-FM: A Zero-Shot Hypothesis Test for",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.LG"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "高",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 0.7,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41679v1",
+      "title": "PACE: Proxy-Assisted Continuous Exploration for UAV Active Scene Reconstruction",
+      "abstract": "Active reconstruction with UAVs requires informative observations within limited flight time. Sequential mapping, planning, and execution interrupt acquisition, whereas efficient exploration alone leaves spatial coverage gaps and insufficient multi-view constraints. We introduce \\textbf{PACE}, a general framework that unifies efficient continuous exploration with asynchronous reconstruction feedback. PACE maintains rapid exploration while selectively augmenting its routes to meet reconstruction needs within motion budgets. Route-conditioned view augmentation balances marginal coverage gains against insertion costs to fill spatial gaps. A lightweight local Gaussian proxy assesses regional observation demand through held-out geometric improvements from additional supervision. Its asynchronous feedback guides viewpoint and trajectory adjustments without blocking replanning or flight. The collected RGB-D images and camera poses are used to optimize a 2D Gaussian splatting model offline for high-fidelity reconstruction. Experiments on Replica and our large-scale indoor benchmark \\textbf{ActAirsim} show that PACE substantially reduces online acquisition time while improving coverage and rendering quality under equal total time budgets. Real-world UAV experiments further demonstrate the practical feasibility of our continuous acquisition pipeline.",
+      "authors": [
+        "Yixuan Han",
+        "Guo Pu",
+        "Zhouhui Lian"
+      ],
+      "published": "2026-12-25T02:49:01+00:00",
+      "updated": "2026-12-25T02:49:01+00:00",
+      "categories": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41679v1",
+      "headline": "PACE: Proxy-Assisted Continuous Explorat",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV",
+        "cs.RO"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 13.5,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 9.1,
+      "first_seen": "2026-12-29"
     },
     {
       "arxiv_id": "2612.41456v1",
@@ -695,91 +808,30 @@
       "first_seen": "2026-12-25"
     },
     {
-      "arxiv_id": "2612.41241v1",
-      "title": "DuetQ: Jointly Optimizing Codebooks and Assignments for Low-Bit Post-Training Quantization",
-      "abstract": "Post-training quantization (PTQ) substantially reduces the deployment costs of large language models (LLMs), yet preserving model quality remains challenging at extremely low bit widths. In this paper, we propose DuetQ, an efficient optimization framework that jointly optimizes the codebooks and assignments for PTQ. The key idea is to decouple continuous layer-wise reconstruction loss from discrete quantization by an equivalent reformulation. Importantly, the resulting quantization subproblems admit exact solutions for both affine quantizers and nonuniform scalar codebooks. We establish the convergence of the DuetQ method for PTQ. Moreover, we establish an asymptotic R-linear rate of the sequence generated by DuetQ, which justifies its efficiency for PTQ from the theoretical perspective. Extensive experiments across three LLMs with model parameters from 1B to 14B demonstrate that DuetQ consistently outperforms competing PTQ baselines in both perplexity and average zero-shot task accuracy. We also extend DuetQ to diffusion transformers, achieving superior fidelity to full-precision image generations under 4-bit weight quantization. We release quantized checkpoints for Mistral-7B and PixArt-$Σ$ at https://huggingface.co/Pi-y.",
+      "arxiv_id": "2612.41707v1",
+      "title": "The Speed--Accuracy--Diversity Trilemma in Diffusion Language Models",
+      "abstract": "Discrete diffusion language models (dLLMs) decode tokens in parallel, but lose accuracy under few-step generation. Recent reinforcement learning (RL) and self-distillation recover strong parallel accuracy. We uncover a sharp cross-decoding reversal: under sequential decoding, post-trained models lose distinct solutions and trail base models at large budgets. We provide the first formal proof of a Speed-Accuracy-Diversity Trilemma in factorized dLLMs. Independent parallel sampling makes competing solutions collide, yielding a closed-form capacity inequality linking speed, accuracy, diversity, and coordination. This bound unifies diverse phenomena, explaining sequential reversal and why KL anchoring preserves diversity at the cost of collisions. We introduce a pass-rate-free coverage metric cDV@m and evaluate ten checkpoints plus controlled code and math runs. Both unregularized RL and entropy-penalized self-distillation raise single-shot Pass@1 by pruning diversity, cutting cDV@m by up to 57.5%. To break this barrier without pruning, our bound yields two criteria: architectural cross-token coordination, or establishing conditional independence before parallel unmasking. To realize the latter on frozen bases, we propose training-free serial-early parallel-terminal (SE-PT) scheduling and online entropy-gated H-Gated. With explicit boundaries across six code models, SE-PT recovers 76.5%-92.1% of the parallel-sequential gap. In free generation on DiffuCoder-7B, H-Gated reaches near-sequential accuracy at 1.61x speedup with 95% base diversity.",
       "authors": [
-        "Zhexuan Gu",
-        "Zonglin Yang",
-        "Guan Wang",
-        "Yancheng Yuan"
+        "Rongyao Cai",
+        "Tian Zhou",
+        "Linxiao Yang",
+        "Wenwei Wang",
+        "Bingqing Peng",
+        "Kexin Zhang",
+        "Hang Yu",
+        "Liang Sun"
       ],
-      "published": "2026-12-24T16:45:16+00:00",
-      "updated": "2026-12-24T16:45:16+00:00",
+      "published": "2026-12-25T03:22:06+00:00",
+      "updated": "2026-12-25T03:22:06+00:00",
       "categories": [
-        "cs.AI"
+        "cs.LG"
       ],
-      "abs_url": "http://arxiv.org/abs/2612.41241v1",
-      "headline": "DuetQ: Jointly Optimizing Codebooks and ",
+      "abs_url": "http://arxiv.org/abs/2612.41707v1",
+      "headline": "The Speed--Accuracy--Diversity Trilemma ",
       "one_liner": "",
       "key_points": [],
       "tags": [
-        "cs.AI"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 13.3,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 5.6,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.41209v1",
-      "title": "AWKN-Mark: A Stage-Level Benchmark for Whole-Body Humanoid Loco-Manipulation with Real-to-Sim Validation",
-      "abstract": "Humanoids must coordinate locomotion, balance, and object manipulation throughout long-horizon tasks. To guide policy improvement and selection, simulation benchmarks must reveal differences in performance that whole-task success rates obscure and reflect how policies compare on real robots. We introduce AWKN-Mark, the first diagnostic simulation benchmark for whole-body loco-manipulation on the EngineAI T800 Pro. It comprises 18 tasks, 62 scored stages, and 1,800 teleoperated demonstrations. The evaluator automatically advances to the next instruction when the robot meets the physical criteria for stage completion, enabling fine-grained evaluation without interrupting task execution. We evaluated six methods in 4,320 simulation trials. In 48 of 61 pairwise comparisons with identical whole-task success rates, mean stage scores revealed differences in how far the methods progressed. Under shifted initial conditions, all six methods showed larger drops in completion rates for grasp adjustment and object placement than for approach and alignment. We calibrated the simulator against real-world measurements and conducted a zero-shot real-to-sim evaluation of Awaken-HI and GR00T N1.7. Simulation preserved their real-world ranking on all four tasks. For Awaken-HI, simulated scores were within 10 percentage points of real-world scores on every task. AWKN-Mark enables researchers to evaluate humanoid loco-manipulation at scale, identify which skills need improvement, and screen policies for real-world deployment.",
-      "authors": [
-        "Haoyin Fan",
-        "Yifan Zhang",
-        "Xu Yang",
-        "Zilong Huang",
-        "Xianyu Shu",
-        "Longtao Zeng",
-        "Hao Chen",
-        "Mengjun Chao",
-        "Boren Jiang",
-        "Ke Tang",
-        "Yucheng Zhang",
-        "Shuiqi Cheng",
-        "Jiarong Feng",
-        "Kai Wang",
-        "Zilong Zhang",
-        "Yi Liu",
-        "Jian Yin",
-        "Tianyuan Wei",
-        "Chujie Qin",
-        "Jingbo Gong",
-        "Qibin Hou",
-        "Han Qi",
-        "Shengsheng Qian",
-        "Li Zhang",
-        "Peng Lu",
-        "Chao Yu",
-        "Daquan Zhou",
-        "Liyun Li",
-        "Xuanyi Li"
-      ],
-      "published": "2026-12-24T16:24:52+00:00",
-      "updated": "2026-12-24T16:24:52+00:00",
-      "categories": [
-        "cs.RO",
-        "cs.AI",
-        "cs.CV"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.41209v1",
-      "headline": "AWKN-Mark: A Stage-Level Benchmark for W",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.RO",
-        "cs.AI",
-        "cs.CV"
+        "cs.LG"
       ],
       "who_should_read": [],
       "application_ideas": [],
@@ -792,8 +844,8 @@
         "civil_infra": "なし",
         "ai_knowhow": "高"
       },
-      "practicality_score": 5.6,
-      "first_seen": "2026-12-25"
+      "practicality_score": 0.0,
+      "first_seen": "2026-12-29"
     },
     {
       "arxiv_id": "2612.41437v1",
@@ -861,157 +913,115 @@
       "first_seen": "2026-12-25"
     },
     {
-      "arxiv_id": "2612.41077v1",
-      "title": "FactorLLM1.0 Technical Report",
-      "abstract": "We introduce FactorLLM1.0, an effort to build a high-performing large language model for the specialized task of quantitative factor mining. We construct diverse reasoning-oriented training data from three complementary sources: financial research reports, public factor libraries with operator documentation, and backtest-screened distillation from strong language models. We use supervised fine-tuning (SFT) to adapt Qwen3.8-27B. To evaluate both factor-mining knowledge and the quality of generated factors, we present FactorLLM-Benchmark, built from our data and our Alpha-Kernel backtesting engine. The benchmark measures basic knowledge, answer completeness and explainability, and factor performance under full, incremental, and standalone evaluation. Small-data experiments show that several 200-example variants improve over the base model on important benchmark dimensions, although the strongest API model remains ahead on the reported aggregate metrics. These results motivate broader controlled experiments on data composition and post-training. We release the fine-tuned model weights and FactorLLM-Benchmark.",
+      "arxiv_id": "2612.41927v1",
+      "title": "AutoSE: A Local-First Software Engineering Agent for Small Open-Weight Models",
+      "abstract": "LLM-based coding agents can now resolve real repository issues, but they are designed around large hosted models. Developers who cannot share proprietary code, or cannot afford frontier inference, must instead rely on small open-weight models on their own hardware. This setting violates assumptions that current agents make: local runtimes often serve a far smaller context window than the model supports and silently discard the oldest messages, small models emit malformed tool calls, and a model's claim that a task is complete is frequently wrong. We present AutoSE, an open-source tool that developers install with one command and run, through a web dashboard or a terminal, against the models on their own machine. The tool discovers local runtimes by itself, budgets against the context window that the runtime actually serves, routes each request to a workflow whose depth matches the task, accepts completion only when a requirements ledger parsed outside the model confirms it, and keeps every side effect reviewable and reversible. In a benchmark study on 42 recent SWE-rebench tasks with two local models, AutoSE resolved as many tasks as mini-swe-agent and OpenHands. On 20 long-horizon DeepSWE tasks with a larger 27B model, AutoSE passed 29% of the target tests and the other agents at most 1.9%, though none resolved a task. Further, a user study with 21 developers running AutoSE with local models on their own computers showed promising results in perceived usefulness and ease of use.",
       "authors": [
-        "Yuehan Jin",
-        "Ziyang Xu",
-        "Kaiqi Zhong",
-        "Xiyuan Zhang",
-        "Gaochen Wu",
-        "Junhui Liu",
-        "Dingbin Huang",
-        "Hengyu Zhang",
-        "Yu Lei",
-        "Ze Gong",
-        "Dongting Xie",
-        "Zixiao Zhao",
-        "Junqing He",
-        "Yi Pang",
-        "Zhiyi Chen",
-        "Min Yang"
+        "Aviral Gupta",
+        "Arihant Tripathy",
+        "Ch Pavan Harshit",
+        "Aneesh Sambu",
+        "Karthik Vaidhyanathan"
       ],
-      "published": "2026-12-24T14:48:38+00:00",
-      "updated": "2026-12-24T14:48:38+00:00",
+      "published": "2026-12-25T08:21:04+00:00",
+      "updated": "2026-12-25T08:21:04+00:00",
       "categories": [
-        "cs.CL"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.41077v1",
-      "headline": "FactorLLM1.0 Technical Report",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.CL"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 12.7,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 2.8,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.41057v1",
-      "title": "Nesterov Policy Optimization",
-      "abstract": "Reinforcement learning (RL) with verifiable rewards substantially improves the reasoning ability of large language models (LLMs), yet realistic off-policy training, characterized by asynchronous rollouts, policy staleness, and training-inference mismatch, exposes a sharp trade-off between advancing task-specific capability and preserving general capability (measured by perplexity on general pre-training text). In this regime, widely used algorithms such as GRPO and Score Centering variants suffer severe instability: task accuracy collapses while general-text perplexity drifts substantially. To maximize task-specific gains while keeping general capability intact, we propose Nesterov Policy Optimization (NPO), an off-policy RL algorithm derived from Policy Mirror Descent with a Nesterov-updated anchor policy. This anchor uses slow parameter averaging to damp short-term drift and lookahead to track the current policy. By regularizing updates toward this moving anchor, our ratio-free mirror-descent objective stabilizes learning from stale, mismatched rollouts. Across reasoning and multi-environment agentic RL benchmarks under FP4 asynchronous training, NPO prevents collapse, substantially improves task accuracy over strong off-policy baselines, and keeps general-text perplexity close to the base model, offering a simple, principled path to high-reward, low-forgetting LLM RL in realistic off-policy settings. Code is available at https://github.com/callsys/NPO.",
-      "authors": [
-        "Yuzhong Zhao",
-        "Lingjie Jiang",
-        "Yilin Jia",
-        "Xun Wu",
-        "Daixuan Cheng",
-        "Tengchao Lv",
-        "Zhiliang Peng",
-        "Shaohan Huang",
-        "Li Dong",
-        "Lei Cui",
-        "Furu Wei"
-      ],
-      "published": "2026-12-24T14:32:00+00:00",
-      "updated": "2026-12-24T14:32:00+00:00",
-      "categories": [
-        "cs.LG",
-        "cs.CL"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.41057v1",
-      "headline": "Nesterov Policy Optimization",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.LG",
-        "cs.CL"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 12.7,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 2.8,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.40886v1",
-      "title": "Predicting Chain-of-Thought Correctness from Trajectory Geometry",
-      "abstract": "We ask whether the geometry of a chain-of-thought (CoT) trace, meaning how it moves through semantic space beyond its raw length, predicts whether its final answer is correct, and whether that prediction is useful in practice. Across 2,800 traces from five language models on FOLIO, GSM8K, and PrOntoQA, we extract interpretable trajectory features (transition energy, path entropy, semantic drift, loopiness, discourse-graph spectra, and direction-sensitive drift) and predict per-trace correctness. Under problem-grouped cross-validation, these features reach 0.754 balanced accuracy (95% CI [0.735, 0.767]), against 0.589 for length alone, 0.711 for a sentence-embedding classifier, and 0.677 for model identity alone, with margins over length and embedding significant under a clustered paired bootstrap (p < 0.001). Our central finding is what carries the signal. In a within-model ablation that shuffles only sentence order, a sequence model loses 0.081 balanced accuracy, while matched extra capacity over an order-free summary adds about 0.005. The predictive content is therefore the order in which a trace moves through semantic space, isolated from length, capacity, and model identity. Cheap geometric features recover a zero-training-cost share of this signal (0.715 for a geometric subset versus 0.592 for a lexical baseline), while an order-aware recurrent model recovers more (0.83) at the cost of interpretability, and the ranking over baselines holds on a second embedding backbone. As a verifier, it reranks each problem's traces to a correct answer 88.8% of the time in distribution, against 83.5% for majority voting, though always trusting the strongest model reaches 0.910. Out of distribution, the verifier and majority voting are within a few points on all three held-out benchmarks, and on synthetic PrOntoQA a generic embedding baseline slightly exceeds the engineered features.",
-      "authors": [
-        "Arjun Balaji"
-      ],
-      "published": "2026-12-24T12:22:14+00:00",
-      "updated": "2026-12-24T12:22:14+00:00",
-      "categories": [
-        "cs.CL",
-        "cs.LG"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.40886v1",
-      "headline": "Predicting Chain-of-Thought Correctness ",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.CL",
-        "cs.LG"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 12.7,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 0.7,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.40912v1",
-      "title": "Coordinated Denoising Stabilizes Cooperation in Diffusion Multi-Agent Reinforcement Learning",
-      "abstract": "Diffusion policies are promising for cooperative multi-agent reinforcement learning (MARL) because they can represent multimodal joint action distributions. However, existing methods supervise only the final executed action, leaving intermediate denoising steps unguided. This causes poor coordination when agents execute their denoising processes independently. We propose DiMAC, a novel diffusion-based offline MARL framework that injects centralized coordination supervision directly into the denoising process. The core component is a Denoising Process Critic (DPC) that evaluates intermediate denoising states according to their expected contribution to the eventual coordinated joint action. DiMAC further employs coalition value decomposition to translate centralized process values into decentralized agent-wise and pairwise guidance signals, along with reliability weighting to emphasize more stable denoising steps. This design preserves the Centralized Training with Decentralized Execution (CTDE) paradigm while optimizing coordination throughout the entire action generation process. Experiments on MPE and SMAC benchmarks show that DiMAC substantially outperforms prior offline MARL and diffusion-based methods.",
-      "authors": [
-        "Antao Xiang",
-        "Hohei Chan",
-        "Jiexin Wang",
-        "Ningning Ding",
-        "Huiping Zhuang",
-        "Deheng Ye",
-        "Mengchen Zhao"
-      ],
-      "published": "2026-12-24T12:40:07+00:00",
-      "updated": "2026-12-24T12:40:07+00:00",
-      "categories": [
+        "cs.SE",
         "cs.AI"
       ],
-      "abs_url": "http://arxiv.org/abs/2612.40912v1",
-      "headline": "Coordinated Denoising Stabilizes Coopera",
+      "abs_url": "http://arxiv.org/abs/2612.41927v1",
+      "headline": "AutoSE: A Local-First Software Engineeri",
       "one_liner": "",
       "key_points": [],
       "tags": [
+        "cs.SE",
         "cs.AI"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 12.7,
+      "domain_relevance": {
+        "drawing_ai": "なし",
+        "bim_cim": "なし",
+        "manufacturing": "なし",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 4.199999999999999,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41538v1",
+      "title": "Reducing Annotation Requirements in PCB Defect Detection Through Semi-Supervised Learning",
+      "abstract": "Accurate printed circuit board (PCB) defect detection is essential for automated manufacturing inspection, yet the development of fully supervised detectors requires substantial amounts of manually annotated images. This study investigates semi-supervised PCB defect detection under restricted annotation budgets by adapting the Soft Teacher teacher-student paradigm to a YOLOv8n object detector. Experiments were conducted on the DeepPCB dataset containing six defect categories. The training data were reorganized into 10% and 20% labeled scenarios, with the remaining images treated as unlabeled data, while fixed validation and held-out test sets were used for model selection and final evaluation. A class-aware pseudo-label filtering strategy was introduced based on preliminary analysis of teacher prediction quality across defect categories. The proposed semi-supervised models achieved mAP@0.5 values of 0.7887 and 0.8702 under the 10% and 20% labeled settings, respectively, with corresponding mAP@0.5:0.95 values of 0.5293 and 0.6257. Increasing the labeled proportion from 10% to 20% improved detection performance for all six defect categories, although the magnitude of improvement varied substantially across classes. Short circuit remained the most difficult defect to detect in both labeling scenarios, while considerably better results were obtained for spurious copper and pin-hole. Despite the contribution of the unlabeled images, neither semi-supervised model reached the performance of its supervised counterpart. This suggests that pseudo-labeled data can support training when annotations are scarce but cannot fully substitute for reliable manual annotations.",
+      "authors": [
+        "Serkan Savaş",
+        "Mehmet Milli"
+      ],
+      "published": "2026-12-24T21:04:14+00:00",
+      "updated": "2026-12-24T21:04:14+00:00",
+      "categories": [
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41538v1",
+      "headline": "Reducing Annotation Requirements in PCB ",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.CV"
+      ],
+      "who_should_read": [],
+      "application_ideas": [],
+      "implementation_difficulty": "高",
+      "relevance_score": 12.7,
+      "domain_relevance": {
+        "drawing_ai": "高",
+        "bim_cim": "なし",
+        "manufacturing": "高",
+        "civil_infra": "なし",
+        "ai_knowhow": "高"
+      },
+      "practicality_score": 1.4,
+      "first_seen": "2026-12-29"
+    },
+    {
+      "arxiv_id": "2612.41875v1",
+      "title": "JoyBench 1.0: A Benchmark and Paired Egocentric Dataset for Long-Horizon Robotic Manipulation",
+      "abstract": "Long-horizon robotic manipulation requires coordinating sequential interactions across diverse objects, evolving physical states, and multiple work areas, yet existing benchmarks rarely unify scalable, reproducible simulation with real-world egocentric human demonstrations. Leveraging JD Cloud's real-world scenarios and resources, we introduce JoyBench, a simulation benchmark paired with a large-scale egocentric dataset for long-horizon household manipulation. JoyBench defines 20 multistage tasks spanning fixed-base, single-room mobile, and cross-room mobile manipulation. To support scalable data generation and standardized benchmarking, we build FastSim, a unified multi-backend simulation platform backed by over 100 modeled household scenes and 4,000 annotated assets; FastSim automates layout generation, robot demonstration synthesis, and physics-based evaluation that jointly scores whole-task success, subgoal dependencies, and execution quality. Alongside simulation, JoyBench provides over 1,000 hours of annotated human egocentric demonstrations across 135 household task types, aligned with the benchmark through all 11 shared atomic actions. Evaluating π0.5 and GR00T-N1.7 policies alongside a closed-loop GPT-6-Astra agent reveals substantial headroom: the strongest baseline (π0.5) reaches only 15.1% overall success rate, the agentic model excels at simple pick-and-place but struggles with precision-critical manipulation, and no method completes any mobile manipulation task. By bridging reproducible simulation with action-aligned human demonstrations, JoyBench establishes a foundation for studying egocentric-to-robot transfer in complex long-horizon manipulation.",
+      "authors": [
+        "Dongjiang Li",
+        "Chenshuo Wang",
+        "Yang Zhang",
+        "Zimu Han",
+        "Wenshuo Zhou",
+        "Ning Qiao",
+        "Lei Kang",
+        "Fei Hu",
+        "Wenxuan Feng",
+        "Shuguang Chu",
+        "Xiang Liu",
+        "Jiawei Li",
+        "Junwu Xiong",
+        "Chenguang Gui",
+        "Xiaotian Wang",
+        "Hao Dong",
+        "Yicheng Gong",
+        "Peng Cao"
+      ],
+      "published": "2026-12-25T07:26:58+00:00",
+      "updated": "2026-12-25T07:26:58+00:00",
+      "categories": [
+        "cs.RO",
+        "cs.CV"
+      ],
+      "abs_url": "http://arxiv.org/abs/2612.41875v1",
+      "headline": "JoyBench 1.0: A Benchmark and Paired Ego",
+      "one_liner": "",
+      "key_points": [],
+      "tags": [
+        "cs.RO",
+        "cs.CV"
       ],
       "who_should_read": [],
       "application_ideas": [],
@@ -1024,85 +1034,8 @@
         "civil_infra": "なし",
         "ai_knowhow": "高"
       },
-      "practicality_score": 4.199999999999999,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.40732v1",
-      "title": "LS-JEPA: Learning Long Short-Term Dynamics for Fast Latent Planning",
-      "abstract": "Joint-Embedding Predictive Architecture (JEPA) offers a promising route to model-based control by predicting future latent dynamics. Current approaches mainly adopt one-step prediction objectives, which fail to capture the long-term latent transitions for action recovery. In this work, we introduce LS-JEPA, an end-to-end latent world model that jointly learns forward and inverse dynamics across Long Short-term temporal scales. Specifically, LS-JEPA combines one-step prediction with fixed-horizon autoregressive rollout, while an endpoint-conditioned action decoder reconstructs both individual actions and multi-step action sequences from latent displacements. These complementary objectives encourage predictive, action-relevant representations and directly connect latent transitions to control. Furthermore, the learned one-step and multi-step inverse mappings can be naturally used for fast latent planning during the inference time. We propose a Test-Time Replanning (TTR) strategy in which a goal-directed action sequence is decoded and then a one-step correction from a fresh observation is applied to refine the action. Extensive experiments are conducted to validate our proposed approach. The results show that LS-JEPA achieves the state-of-the-art results with 96.00%, 100.00%, 99.67%, and 100.00% on Push-T, OGBench-Cube, Reacher, and Two-Room, respectively, yielding a macro-average of 98.92% with only 11ms of planning time per decision. These results suggest that jointly learning Long Short-Term forward and inverse dynamics with our proposed TTR strategy enjoys both the accuracy and efficiency for latent planning.",
-      "authors": [
-        "Sihai Liu",
-        "Jiangliu Wang"
-      ],
-      "published": "2026-12-24T10:29:30+00:00",
-      "updated": "2026-12-24T10:29:30+00:00",
-      "categories": [
-        "cs.LG",
-        "cs.AI"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.40732v1",
-      "headline": "LS-JEPA: Learning Long Short-Term Dynami",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.LG",
-        "cs.AI"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 12.3,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "なし",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 0.0,
-      "first_seen": "2026-12-25"
-    },
-    {
-      "arxiv_id": "2612.41439v1",
-      "title": "Seasoned Place: Benchmarking Spatial Understanding for Seasoned Robots",
-      "abstract": "Robots that repeatedly operate in one place should become seasoned, learning how users' activities change object arrangements. Studying this ability requires long histories linking object states to the activities behind their changes. We introduce Seasoned Place, a real-world benchmark spanning two rooms, 180 chronologically ordered sessions, and 362 object instances. It provides RGB-D, LiDAR, and IMU observations, persistent instance identities, per-session 6DoF poses and complete meshes, and event annotations explaining object changes. Five tasks evaluate both the construction of place histories and their use for mapping, prediction, and event inference. Experiments show that time supports prediction within familiar routines, while events become important when timestamp-event correspondence is disrupted. Under this condition, adding events to an LLM baseline using history and time raises receptacle accuracy on changed objects from 39.5% to 79.9%. These findings establish the importance of evaluating temporal regularities and activity context separately when developing seasoned robots.",
-      "authors": [
-        "Jonguk Cheon",
-        "Jeonghwa Heo",
-        "Seokjin Park",
-        "Yeonsoo Park",
-        "Gyeongrak Choe",
-        "H. Jin Kim",
-        "Youngseok Jang"
-      ],
-      "published": "2026-12-24T18:58:21+00:00",
-      "updated": "2026-12-24T18:58:21+00:00",
-      "categories": [
-        "cs.RO",
-        "cs.CV"
-      ],
-      "abs_url": "http://arxiv.org/abs/2612.41439v1",
-      "headline": "Seasoned Place: Benchmarking Spatial Und",
-      "one_liner": "",
-      "key_points": [],
-      "tags": [
-        "cs.RO",
-        "cs.CV"
-      ],
-      "who_should_read": [],
-      "application_ideas": [],
-      "implementation_difficulty": "高",
-      "relevance_score": 12.0,
-      "domain_relevance": {
-        "drawing_ai": "なし",
-        "bim_cim": "高",
-        "manufacturing": "なし",
-        "civil_infra": "なし",
-        "ai_knowhow": "高"
-      },
-      "practicality_score": 0.7,
-      "first_seen": "2026-12-25"
+      "practicality_score": 6.3,
+      "first_seen": "2026-12-29"
     }
   ]
 }
